@@ -23,11 +23,11 @@
 - [ ] Payload Headers
 - [ ] Asset
 
-# Renderer status
+## Renderer status
 
 - [ ] Render Descriptions 
 
-# Serialization
+## Serialization
 
 - [ ] JSON
 - [ ] YAML (in progress)
