@@ -1,4 +1,3 @@
-
 Current implementation status of [API Blueprint Format 1A](https://github.com/apiaryio/blueprint-parser/blob/zdne/format1A/doc/APIBlueprintSpecification.md)
 
 ## Parser status
@@ -23,6 +22,7 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [ ] Payload Parameters
 - [ ] Payload Headers
 - [ ] Asset
+- [ ] Loose Asset Blocks
 
 ## Renderer status
 
