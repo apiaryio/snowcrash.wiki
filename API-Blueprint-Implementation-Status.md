@@ -32,3 +32,10 @@
 - [ ] JSON
 - [ ] YAML (in progress)
 
+## CLI tool
+
+- [ ] Validate
+- [ ] JSON output
+- [x] YAML output
+- [ ] Render
+- [ ] file input / output
