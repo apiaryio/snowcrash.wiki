@@ -39,4 +39,4 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [ ] JSON output
 - [x] YAML output
 - [ ] Render
-- [ ] file input / output
+- [ ] File input / output
