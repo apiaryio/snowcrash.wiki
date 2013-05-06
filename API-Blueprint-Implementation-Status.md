@@ -7,8 +7,8 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Blueprint Description
 - [x] Group Name
 - [x] Group Description
-- [ ] Resource URI
-- [ ] Resource Description
+- [X] Resource URI
+- [X] Resource Description
 - [ ] Resource Parameters
 - [ ] Resource Headers
 - [ ] Method
