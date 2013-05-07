@@ -24,6 +24,7 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [ ] Payload Body
 - [ ] Payload Schema
 - [ ] Asset
+- [ ] GFM (fenced) code blocks in lists
 - [ ] Loose Asset Blocks
 - [ ] Abbreviated Payload
 - [ ] Abbreviated Method Resource
