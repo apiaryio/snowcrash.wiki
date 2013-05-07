@@ -21,6 +21,8 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [ ] Payload Description
 - [ ] Payload Parameters
 - [ ] Payload Headers
+- [ ] Payload Body
+- [ ] Payload Schema
 - [ ] Asset
 - [ ] Loose Asset Blocks
 - [ ] Abbreviated Payload
