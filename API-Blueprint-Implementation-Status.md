@@ -11,8 +11,8 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [X] Resource Description
 - [ ] Resource Parameters
 - [ ] Resource Headers
-- [ ] Method
-- [ ] Method Description
+- [X] Method
+- [X] Method Description
 - [ ] Method Parameters
 - [ ] Method Headers
 - [ ] Request
@@ -23,6 +23,8 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [ ] Payload Headers
 - [ ] Asset
 - [ ] Loose Asset Blocks
+- [ ] Abbreviated Payload
+- [ ] Abbreviated Method Resource
 
 ## Renderer status
 
