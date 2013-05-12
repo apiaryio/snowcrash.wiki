@@ -7,23 +7,23 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Blueprint Description
 - [x] Group Name
 - [x] Group Description
-- [X] Resource URI
-- [X] Resource Description
+- [x] Resource URI
+- [x] Resource Description
 - [ ] Resource Parameters
 - [ ] Resource Headers
-- [X] Method
-- [X] Method Description
+- [x] Method
+- [x] Method Description
 - [ ] Method Parameters
 - [ ] Method Headers
 - [ ] Request
 - [ ] Response
-- [X] Payload Name
-- [X] Payload Description
+- [x] Payload Name
+- [x] Payload Description
 - [ ] Payload Parameters
 - [ ] Payload Headers
-- [X] Payload Body
+- [x] Payload Body
 - [ ] Payload Schema
-- [X] Asset
+- [x] Asset
 
 - [ ] GFM (fenced) code blocks in lists
 - [ ] Loose Asset Blocks
