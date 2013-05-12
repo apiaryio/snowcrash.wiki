@@ -17,13 +17,14 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [ ] Method Headers
 - [ ] Request
 - [ ] Response
-- [ ] Payload Name
-- [ ] Payload Description
+- [X] Payload Name
+- [X] Payload Description
 - [ ] Payload Parameters
 - [ ] Payload Headers
-- [ ] Payload Body
+- [X] Payload Body
 - [ ] Payload Schema
-- [ ] Asset
+- [X] Asset
+
 - [ ] GFM (fenced) code blocks in lists
 - [ ] Loose Asset Blocks
 - [ ] Abbreviated Payload
