@@ -15,8 +15,8 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Method Description
 - [ ] Method Parameters
 - [ ] Method Headers
-- [ ] Request
-- [ ] Response
+- [x] Request
+- [x] Response
 - [x] Payload Name
 - [x] Payload Description
 - [ ] Payload Parameters
