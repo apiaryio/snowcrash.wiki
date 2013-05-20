@@ -24,10 +24,11 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Payload Body
 - [ ] Payload Schema
 - [x] Asset
-- [ ] GFM (fenced) code blocks in lists
-- [ ] Loose Asset Blocks
+- [x] Loose Asset Blocks
 - [ ] Abbreviated Payload
 - [ ] Abbreviated Method Resource
+- [ ] Tabs
+- [ ] CR LF
 
 ## Renderer status
 
