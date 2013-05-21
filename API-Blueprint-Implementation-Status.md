@@ -22,10 +22,11 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [ ] Payload Parameters
 - [ ] Payload Headers
 - [x] Payload Body
-- [ ] Payload Schema
+- [x] Payload Schema
 - [x] Asset
 - [x] Loose Asset Blocks
 - [ ] Abbreviated Payload
+- [ ] Abbreviated Payload Content Type Header
 - [ ] Abbreviated Method Resource
 - [ ] Tabs
 - [ ] CR LF
@@ -37,7 +38,7 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 ## Serialization
 
 - [ ] JSON
-- [ ] YAML (in progress)
+- [X] YAML
 
 ## CLI tool
 
