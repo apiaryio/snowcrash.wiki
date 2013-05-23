@@ -10,17 +10,17 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Resource URI
 - [x] Resource Description
 - [ ] Resource Parameters
-- [ ] Resource Headers
+- [x] Resource Headers
 - [x] Method
 - [x] Method Description
 - [ ] Method Parameters
-- [ ] Method Headers
+- [x] Method Headers
 - [x] Request
 - [x] Response
 - [x] Payload Name
 - [x] Payload Description
 - [ ] Payload Parameters
-- [ ] Payload Headers
+- [x] Payload Headers
 - [x] Payload Body
 - [x] Payload Schema
 - [x] Asset
