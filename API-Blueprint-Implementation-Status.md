@@ -27,7 +27,7 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Loose Asset Blocks
 - [ ] Abbreviated Payload Body
 - [ ] Abbreviated Payload Content-Type Header
-- [ ] Abbreviated Resource Method
+- [x] Abbreviated Resource Method
 - [ ] Tabs support
 - [ ] CR LF support
 
