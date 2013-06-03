@@ -37,7 +37,7 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 
 ## Parser options
 
-- [ ] Require API / module name
+- [x] Require API / module name
 - [ ] Render Descriptions
 
 ## CLI tool
