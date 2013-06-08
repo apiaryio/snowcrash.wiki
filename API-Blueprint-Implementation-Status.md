@@ -2,7 +2,7 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 
 ## Parser status
 
-- [ ] Metadata
+- [x] Metadata
 - [x] Blueprint Name
 - [x] Blueprint Description
 - [x] Group Name
@@ -28,6 +28,9 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Abbreviated Payload Body
 - [x] Abbreviated Payload Content-Type Header
 - [x] Abbreviated Resource Method
+- [ ] Named resource
+- [ ] Named methods
+- [ ] Resource object(s)
 - [ ] Tabs support
 - [ ] CR LF support
 
