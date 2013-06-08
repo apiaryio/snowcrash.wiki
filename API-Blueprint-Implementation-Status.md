@@ -29,8 +29,9 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Abbreviated Payload Content-Type Header
 - [x] Abbreviated Resource Method
 - [x] Named resource
-- [ ] Named methods
-- [ ] Resource object(s)
+- [x] Named methods
+- [ ] Resource object
+- [ ] Resource object payload reference
 - [ ] Tabs support
 - [ ] CR LF support
 
