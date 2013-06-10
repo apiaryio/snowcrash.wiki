@@ -30,8 +30,8 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 - [x] Abbreviated Resource Method
 - [x] Named resource
 - [x] Named methods
-- [ ] Resource object
-- [ ] Resource object payload reference
+- [x] Resource object
+- [x] Resource object payload reference
 - [ ] Tabs support
 - [ ] CR LF support
 
