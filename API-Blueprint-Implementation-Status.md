@@ -46,8 +46,8 @@ Current implementation status of [API Blueprint Format 1A](https://github.com/ap
 
 ## CLI tool
 
-- [ ] Validate
-- [ ] JSON output
+- [x] Validate
+- [x] JSON output
 - [x] YAML output
 - [ ] Render
-- [ ] File input / output
+- [x] File input / output
