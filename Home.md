@@ -1,1 +1,1 @@
-Welcome to the snowcrash wiki!
++ [Implementation Status](https://github.com/apiaryio/snowcrash/wiki/API-Blueprint-Implementation-Status)
