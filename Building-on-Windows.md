@@ -4,14 +4,14 @@
 4. Clone `apiaryio/snowcrash`
 5. Open `Command Prompt` and change directory (`cd`) to Snow Crash e.g.:
 
-        \> z:
-        \> cd Apiary\snowcrash
+        > z:
+        > cd Apiary\snowcrash
 
 6. Run `vcbuild.bat`:
 
-        \> vcbuild.bat
+        > vcbuild.bat
 
 7. Run Snow Crash tests:
 
-        \> build\Debug\test-snowcrash.exe
+        > build\Debug\test-snowcrash.exe
 
