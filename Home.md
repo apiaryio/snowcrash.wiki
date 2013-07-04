@@ -1,1 +1,2 @@
 + [Implementation Status](https://github.com/apiaryio/snowcrash/wiki/API-Blueprint-Implementation-Status)
++ [Building on Windows](https://github.com/apiaryio/snowcrash/wiki/Building-on-Windows)
