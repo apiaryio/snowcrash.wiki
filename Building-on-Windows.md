@@ -14,3 +14,7 @@
 7. Run Snow Crash tests:
 
         > build\Debug\test-snowcrash.exe
+
+## Visual Studio Express 2012
+Step 6 (running `vcbuild.bat`) also generates the Snow Crash MSVS solution file - `snowcrash.sln`. You can find it inside the `snowcrash/build` directory and open it with your Visual Studio.
+
