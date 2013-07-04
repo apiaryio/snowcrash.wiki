@@ -2,3 +2,16 @@
 2. [Install Python](http://www.anthonydebarros.com/2011/10/15/setting-up-python-in-windows-7/)
 3. [Install Git](http://windows.github.com)
 4. Clone `apiaryio/snowcrash`
+5. Open `Command Prompt` and change directory (`cd`) to Snow Crash e.g.:
+
+        \> z:
+        \> cd Apiary\snowcrash
+
+6. Run `vcbuild.bat`:
+
+        \> vcbuild.bat
+
+7. Run Snow Crash tests:
+
+        \> build\Debug\test-snowcrash.exe
+
