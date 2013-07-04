@@ -1,4 +1,4 @@
-Current implementation status of [API Blueprint Format 1A](https://github.com/apiaryio/blueprint-parser/blob/zdne/format1A/doc/APIBlueprintSpecification.md)
+Current implementation status of [API Blueprint Format 1A](https://github.com/apiaryio/api-blueprint/blob/master/API%20Blueprint%20Specification.md)
 
 ## Parser status
 
