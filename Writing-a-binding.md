@@ -1,4 +1,3 @@
-
 ### Prerequisites
 
 1. Make sure Snow Crash builds on your platform and that all tests are go
@@ -8,7 +7,7 @@
 
 1. Wrap API Blueprint AST - [Blueprint.h](https://github.com/apiaryio/snowcrash/blob/master/src/Blueprint.h)
 2. Wrap the parser entry point - [snowcrash.h](https://github.com/apiaryio/snowcrash/blob/master/src/snowcrash.h)
-3. Wrap the parser result, error, warning & source annotation [ParserCore.h](https://github.com/apiaryio/snowcrash/blob/master/src/ParserCore.h)
+3. Wrap the parser result, error, warning & source annotation [SourceAnnotation.h](https://github.com/apiaryio/snowcrash/blob/master/src/SourceAnnotation.h)
 
 ### Let us know
 
@@ -19,7 +18,6 @@
 ### Questions
 
 Use [API Blueprint Developers discussion group](https://groups.google.com/forum/#!forum/apiblueprint-dev).
-
 
 
 
