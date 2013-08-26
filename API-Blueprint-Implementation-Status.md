@@ -1,3 +1,7 @@
+**Note:** this wiki page is **deprecated**. Refer to Snow Crash [Milestones](https://github.com/apiaryio/snowcrash/issues?milestone=1&state=open) to track its implementation status.
+
+---
+
 Current implementation status of [API Blueprint Format 1A](https://github.com/apiaryio/api-blueprint/blob/master/API%20Blueprint%20Specification.md)
 
 ## Parser status
