@@ -1,5 +1,5 @@
 ### Snow Crash Wiki articles:
 
-+ [Implementation Status](https://github.com/apiaryio/snowcrash/wiki/API-Blueprint-Implementation-Status)
++ [API Blueprint AST Media Types](https://github.com/apiaryio/snowcrash/wiki/API-Blueprint-AST-Media-Types)
 + [Building on Windows](https://github.com/apiaryio/snowcrash/wiki/Building-on-Windows)
-+ [Writing a binding](https://github.com/apiaryio/snowcrash/wiki/Writing-a-binding)
++ [Writing a Snow Crash binding](https://github.com/apiaryio/snowcrash/wiki/Writing-a-binding)
