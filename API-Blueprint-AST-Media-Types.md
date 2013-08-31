@@ -1,4 +1,3 @@
-## vnd.apiblueprint.ast
 `vnd.apiblueprint.ast` is the base media type for API Blueprint AST. An API Blueprint AST containing raw Markdown descriptions has the `.raw` suffix. A version with Markdown descriptions rendered into HTML has the `.html` suffix.
 
 ## Serialization in Snow Crash
