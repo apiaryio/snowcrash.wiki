@@ -1,10 +1,14 @@
+## vnd.apiblueprint.ast
+`vnd.apiblueprint.ast` is the base media type for API Blueprint AST. An API Blueprint AST containing raw Markdown descriptions has the `.raw` suffix. A version with Markdown descriptions rendered into HTML has the `.html` suffix.
+
+## Serialization in Snow Crash
 The `snowcrash` command-line tool supports serialization of [API Blueprint AST](https://github.com/apiaryio/snowcrash/blob/master/src/Blueprint.h) via the `--format` option into following media types:
 
-+ `vnd.apiblueprint.ast.raw+yaml`
-+ `vnd.apiblueprint.ast.raw+json`
++ `vnd.apiblueprint.ast.raw+json; version=1.0`
++ `vnd.apiblueprint.ast.raw+json; version=1.0`
 
-
-#### vnd.apiblueprint.ast.raw+json; version=1.0
+### JSON Serialization
+`vnd.apiblueprint.ast.raw+json; version=1.0`
 
 ```json
 {
@@ -94,7 +98,8 @@ The `snowcrash` command-line tool supports serialization of [API Blueprint AST](
 }
 ```
 
-#### vnd.apiblueprint.ast.raw+yaml; version=1.0
+### YAML Serialization
+`vnd.apiblueprint.ast.raw+yaml; version=1.0`
 
 ```yaml
 _version: <AST version>
