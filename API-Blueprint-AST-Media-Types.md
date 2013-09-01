@@ -4,7 +4,7 @@
 The `snowcrash` command-line tool supports serialization of [API Blueprint AST](https://github.com/apiaryio/snowcrash/blob/master/src/Blueprint.h) via the `--format` option into following media types:
 
 + `vnd.apiblueprint.ast.raw+json; version=1.0`
-+ `vnd.apiblueprint.ast.raw+json; version=1.0`
++ `vnd.apiblueprint.ast.raw+yaml; version=1.0`
 
 ### JSON Serialization
 `vnd.apiblueprint.ast.raw+json; version=1.0`
