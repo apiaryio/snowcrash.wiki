@@ -29,17 +29,28 @@ The `snowcrash` command-line tool supports serialization of [API Blueprint AST](
           "description": "<resource description>",
           "uriTemplate": "<resource URI template>",
           "model": {
-              "name": "<resource model name>",
-              "description": "<resource model description>",
-              "headers": {
-                "<header>": {
-                  "value": "<header value>"
-                }
-              },
-              "body": "<resource model body>",
-              "schema": "<resource model schema>"
+            "name": "<resource model name>",
+            "description": "<resource model description>",
+            "headers": {
+              "<header>": {
+                "value": "<header value>"
+              }
             },
-          "parameters": [],
+            "body": "<resource model body>",
+            "schema": "<resource model schema>"
+          },
+          "parameters": {
+            "<parameter>": {
+              "description": "<description>",
+              "type": "<type>",
+              "required": "<required parameter flag>",
+              "default": "<default value>",
+              "example": "<example value>",
+              "values": [
+                "<element>"
+              ]
+            }
+          },
           "headers": {
             "<header>": {
               "value": "<header value>"
@@ -50,7 +61,18 @@ The `snowcrash` command-line tool supports serialization of [API Blueprint AST](
               "name": "<action name>",
               "description": "<action description>",
               "method": "<action HTTP request method>",
-              "parameters": [],
+              "parameters": {
+                "<parameter>": {
+                  "description": "<description>",
+                  "type": "<type>",
+                  "required": "<required parameter flag>",
+                  "default": "<default value>",
+                  "example": "<example value>",
+                  "values": [
+                    "<element>"
+                  ]
+                }
+              },
               "headers": {
                 "<header>": {
                   "value": "<header value>"
