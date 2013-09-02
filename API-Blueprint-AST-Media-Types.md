@@ -131,6 +131,14 @@ resourceGroups:
       schema: <resource model schema>
 
     parameters:
+      <parameter>:
+        description: <description>
+        type: <type>
+        required: <required parameter flag>
+        default: <default value>
+        example: <example value>
+        values:
+          - <element>
 
     headers:
       <header>:
@@ -140,7 +148,16 @@ resourceGroups:
     - name: <action name>
       description: <action description>
       method: <action HTTP request method>
+
       parameters:
+        <parameter>:
+          description: <description>
+          type: <type>
+          required: <required parameter flag>
+          default: <default value>
+          example: <example value>
+          values:
+            - <element>      
 
       headers:
         <header>:
