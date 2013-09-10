@@ -78,7 +78,7 @@ The `snowcrash` command-line tool supports serialization of [API Blueprint AST](
                   "value": "<header value>"
                 }
               },
-              "transactions": [
+              "examples": [
                 {
                   "name": "<transaction example name>",
                   "description": "<transaction example name>",
@@ -185,7 +185,7 @@ resourceGroups:
         <header>:
           value: <header value>
 
-      transactions:
+      examples:
       - name: <transaction example name>
         description: <transaction example name>
 
