@@ -61,18 +61,6 @@ The `snowcrash` command-line tool supports serialization of [API Blueprint AST](
               "name": "<action name>",
               "description": "<action description>",
               "method": "<action HTTP request method>",
-              "parameters": {
-                "<parameter>": {
-                  "description": "<description>",
-                  "type": "<type>",
-                  "required": "<required parameter flag>",
-                  "default": "<default value>",
-                  "example": "<example value>",
-                  "values": [
-                    "<element>"
-                  ]
-                }
-              },
               "headers": {
                 "<header>": {
                   "value": "<header value>"
@@ -169,17 +157,7 @@ resourceGroups:
     actions:
     - name: <action name>
       description: <action description>
-      method: <action HTTP request method>
-
-      parameters:
-        <parameter>:
-          description: <description>
-          type: <type>
-          required: <required parameter flag>
-          default: <default value>
-          example: <example value>
-          values:
-            - <element>      
+      method: <action HTTP request method>  
 
       headers:
         <header>:
