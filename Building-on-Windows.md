@@ -18,3 +18,20 @@
 
 ## Visual Studio Express 2012
 Step 7 (running `vcbuild.bat`) also generates the Snow Crash MSVS solution file - `snowcrash.sln`. You can find it inside the `snowcrash/build` directory and open it with your Visual Studio.
+
+## Execute Cucumber Tests
+In order to use cucumber test you need to follow these steps, note that cucumber has been set to use release executable of SnowCrash.
+
+1. [Install Ruby 1.9.3-p545](http://rubyinstaller.org/downloads/)
+
+2. [Installing RubyGems](https://rubygems.org/pages/download)
+
+3. Use the command-line to install bundle 
+
+        > gem install bundle
+
+4. Run `vcbuild.bat` using following option 
+
+        > vbuild.bat test inttest
+
+note that it is also recommended for better readability to use [ansicon](https://github.com/adoxa/ansicon/downloads)
