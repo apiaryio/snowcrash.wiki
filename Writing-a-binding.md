@@ -12,13 +12,7 @@
 
 ### Let us know
 
-1. Announce your binding at [API Blueprint Developers discussion group](https://groups.google.com/forum/#!forum/apiblueprint-dev)
-2. Optionally add your binding to Snow Crash [README.md](https://github.com/apiaryio/snowcrash/blob/master/README.md) & pull request 
-
-
-### Questions
-
-Use [API Blueprint Developers discussion group](https://groups.google.com/forum/#!forum/apiblueprint-dev).
+Add your binding to Snow Crash [README.md](https://github.com/apiaryio/snowcrash/blob/master/README.md) and submit a pull request.
 
 
 
