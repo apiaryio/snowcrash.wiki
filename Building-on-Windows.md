@@ -35,3 +35,4 @@ In order to use cucumber test you need to follow these steps, note that cucumber
         > vbuild.bat test inttest
 
 note that it is also recommended for better readability to use [ansicon](https://github.com/adoxa/ansicon/downloads)
+Also in case of running cucumber test by `bundle exec cucumber`, the file [env.rb](https://github.com/apiaryio/snowcrash/blob/1f727bbe22aa7e14b8c5dbbfcac2ba12b54e01c5/features/support/env.rb#L9) have to be modified in order to use the desired executable(Debug or Release).
