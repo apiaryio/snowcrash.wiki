@@ -19,6 +19,9 @@
 ## Visual Studio Express 2012
 Step 7 (running `vcbuild.bat`) also generates the Snow Crash MSVS solution file - `snowcrash.sln`. You can find it inside the `snowcrash/build` directory and open it with your Visual Studio.
 
+### Using Older Version of Visual Studio
+`vcbuild.bat` can also generate solution for MSVC 2008 and newer version, which changes in [Configure File](https://github.com/apiaryio/snowcrash/blob/master/configure#L193) have to be done accordingly. note that in order to compile the code you have to already installed [Visual C++ 2008 Feature Pack Release](http://www.microsoft.com/en-us/download/details.aspx?id=6922).
+
 ## Execute Cucumber Tests
 In order to use cucumber test you need to follow these steps, note that cucumber has been set to use release executable of SnowCrash.
 
@@ -32,8 +35,8 @@ In order to use cucumber test you need to follow these steps, note that cucumber
 
 4. Run `vcbuild.bat` using following option 
 
-        > vbuild.bat test inttest
+        > vbuild.bat inttest
 
 note that it is also recommended for better readability to use [ansicon](https://github.com/adoxa/ansicon/downloads)
 
-Also in case of running cucumber test by `bundle exec cucumber`, the file [env.rb](https://github.com/apiaryio/snowcrash/blob/1f727bbe22aa7e14b8c5dbbfcac2ba12b54e01c5/features/support/env.rb#L9) have to be modified in order to use the desired executable(Debug or Release).
+Also in case of running cucumber test by `bundle exec cucumber`, the auto generated file `env-win.rb` located in `.\features\support` line no.7 have to be modified in order to use the desired executable(`Debug` or `Release`).
