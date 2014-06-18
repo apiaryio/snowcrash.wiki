@@ -9,8 +9,8 @@ The list is ordered in the way the work should be done (first to last):
 - [x] `AssetParser.h`
 - [x] `HeadersParser.h`
 - [x] `PayloadParser.h`
-- [ ] `ParameterDefinitonParser.h`
-- [ ] `ParametersParser.h`
+- [x] `ParameterDefinitionParser.h`
+- [x] `ParametersParser.h`
 - [ ] `ActionParser.h`
 - [ ] `ResourceParser.h`
 - [ ] `ResourceGroupParser.h`
