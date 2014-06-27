@@ -11,8 +11,8 @@ The list is ordered in the way the work should be done (first to last):
 - [x] `PayloadParser.h`
 - [x] `ParameterDefinitionParser.h`
 - [x] `ParametersParser.h`
-- [ ] `ActionParser.h`
-- [ ] `ResourceParser.h`
+- [x] `ActionParser.h`
+- [x] `ResourceParser.h`
 - [ ] `ResourceGroupParser.h`
 - [ ] `BlueprintParser.h`
 - [ ] `snowcrash.cc`
