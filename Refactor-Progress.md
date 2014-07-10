@@ -13,9 +13,9 @@ The list is ordered in the way the work should be done (first to last):
 - [x] `ParametersParser.h`
 - [x] `ActionParser.h`
 - [x] `ResourceParser.h`
-- [ ] `ResourceGroupParser.h`
-- [ ] `BlueprintParser.h`
-- [ ] `snowcrash.cc`
+- [x] `ResourceGroupParser.h`
+- [x] `BlueprintParser.h`
+- [x] `snowcrash.cc`
 
 > Note: Section parsers are now solely a partial specifications of `SectionProcessor`.
 
