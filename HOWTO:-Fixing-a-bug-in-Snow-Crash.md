@@ -1,4 +1,4 @@
-This article describes standard Snow Crash issue fixing procedure. Assuming the issue fix should go into `master` (default), in the rare case some other branch should be used substitute `master` with the appropriate branch.
+This article describes standard Snow Crash issue fixing procedure. Assuming the issue fix should go into `master` (default), in the rare case some other branch should be used, substitute `master` mentions with the appropriate branch.
 
 ## Fixing an Issue
 
