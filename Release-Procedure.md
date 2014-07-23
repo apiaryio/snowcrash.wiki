@@ -2,7 +2,18 @@
 
 1. Make sure all tests are green on all platforms including the integration tests (`./configure --include-integration-tests`).
 
+	```sh
+	$ git checkout master
+	$ git pull
+	$ ./configure --include-integration-tests
+	$ make test
+	```
+
 2. Make your own release branch e.g. `zdne/release-v0.12` (it will be deleted once merged).
+
+	```sh
+	$ git checkout -b zdne/release-v0.12
+	```
 
 3. Set version numbers in `Version.h` accordingly.
 
