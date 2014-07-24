@@ -1,5 +1,3 @@
-# Snow Crash Coding Standards
-
 ## When in Rome, do as the Romans do
 
 **Prime directive:** When uncertain, follow the conventions of the code around you. 
