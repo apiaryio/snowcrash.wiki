@@ -31,7 +31,7 @@ Tests should be refactored alongside with the respective files mentioned above, 
 - [ ] Regression test
 
 ### Performance Check
-TODO: Add benchmark results and analysis collected using the `perf` target on a representative collection of blueprints (e.g. blueprints listed at Apiary.io homepage)
+Add benchmark results and analysis collected using the `perf` target on a representative collection of blueprints (e.g. blueprints listed at Apiary.io homepage)
 
 ### Leak Test 
 Using the `perf` detect and fix any possible memory leaks. 
