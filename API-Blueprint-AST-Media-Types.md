@@ -1,1 +1,0 @@
-Visit [apiaryio/api-blueprint-ast](https://github.com/apiaryio/api-blueprint-ast) for definition of API Blueprint AST serialization media types.
