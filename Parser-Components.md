@@ -1,3 +1,6 @@
+Components of the Snow Crash parser – libraries and logical units. 
+
+
 - [**Sundown**](https://github.com/apiaryio/sundown)
 
   _Markdown lexical & syntactical analysis_.
@@ -17,3 +20,5 @@
 - [**Snow Crash**](https://github.com/apiaryio/snowcrash) (`snowcrash`)
 
   _[API Blueprint](https://github.com/apiaryio/api-blueprint) parser_.
+
+> **NOTE:** The name in parentheses denotes the C++ namespace or the respective component
