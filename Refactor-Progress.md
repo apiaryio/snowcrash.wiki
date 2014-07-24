@@ -23,3 +23,19 @@ The list is ordered in the way the work should be done (first to last):
 Tests should be refactored alongside with the respective files mentioned above, as such they are not listed on this Wiki.
 
 > Note: Tests should no longer construct Markdown AST, instead parse blueprint snippets using provided `SectionParserHelper::parse()`
+
+## Verification
+
+- [ ] Leak test
+- [ ] Performance test
+- [ ] Regression test
+
+### Performance Check
+TODO: Add benchmark results and analysis collected using the `perf` target on a representative collection of blueprints (e.g. blueprints listed at Apiary.io homepage)
+
+### Leak Test 
+Using the `perf` detect and fix any possible memory leaks. 
+
+### Regression Test
+In coordination with Protagonist – use pre and after refactor versions of protagonist to compare serialized outputs of parsing an input blueprint
+
