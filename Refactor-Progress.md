@@ -39,3 +39,6 @@ Using the `perf` detect and fix any possible memory leaks.
 ### Regression Test
 In coordination with Protagonist – use pre and after refactor versions of protagonist to compare serialized outputs of parsing an input blueprint
 
+##### Old behaviours
+
+- [ ] Response payload with a `Content-Type` in signature when referencing a model with a `Content-Type` in its  signature result in 2 `Content-Type` headers.
