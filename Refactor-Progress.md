@@ -41,4 +41,12 @@ In coordination with Protagonist – use pre and after refactor versions of prot
 
 ##### Old behaviours
 
+These are not found in new snowcrash.
+
 - [ ] Response payload with a `Content-Type` in signature when referencing a model with a `Content-Type` in its  signature result in 2 `Content-Type` headers.
+
+##### New behaviours
+
+These are not found in old snowcrash
+
+- [ ] When a symbol is referenced in a Payload, we warn them if it's not indented by 8 spaces. (**BUG**)
