@@ -152,8 +152,105 @@ These are not found in new snowcrash.
     #### Resolution:
     New behavior (actual) is OK and not considered a regression issue.
 
-
 * [x] Recognize parameter when there is no description on its signature and remaining description is not a new node.
+
+
+  #### Given: 
+
+  ```
+  # GET /{id}
+
+  + Parameters
+    + id (required, string)
+      This is a description
+  ```
+
+  #### Actual: 
+
+  ```json
+  OK.
+  warning: (5)  ignoring unrecognized block :28:24;56:22
+  warning: (6)  No parameters defined in parameters section :13:65
+  warning: (6)  action is missing a response :0:13
+  warning: (1)  expected API name, e.g. '# <API Name>' :0:13
+
+  {
+    "_version": "2.0",
+    "metadata": [],
+    "name": "",
+    "description": "",
+    "resourceGroups": [
+      {
+        "name": "",
+        "description": "",
+        "resources": [
+          {
+            "name": "",
+            "description": "",
+            "uriTemplate": "/{id}",
+            "model": {},
+            "parameters": [],
+            "actions": [
+              {
+                "name": "",
+                "description": "",
+                "method": "GET",
+                "parameters": [],
+                "examples": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+  ```
+
+  #### Expected: 
+
+  ```json
+  {
+      "_version": "2.0",
+      "metadata": [],
+      "name": "",
+      "description": "",
+      "resourceGroups": [
+          {
+              "name": "",
+              "description": "",
+              "resources": [
+                  {
+                      "name": "",
+                      "description": "",
+                      "uriTemplate": "/{id}",
+                      "model": {},
+                      "parameters": [],
+                      "actions": [
+                          {
+                              "name": "",
+                              "description": "",
+                              "method": "GET",
+                              "parameters": [
+                                  {
+                                      "name": "id",
+                                      "description": "\nThis is a description\n\n",
+                                      "type": "string",
+                                      "required": true,
+                                      "default": "",
+                                      "example": "",
+                                      "values": []
+                                  }
+                              ],
+                              "examples": []
+                          }
+                      ]
+                  }
+              ]
+          }
+      ]
+  }
+  ```
+
 * [x] Unexpected nodes with keywords do not stop the parsing. (Also, having `model` in list item sentence makes it a `ModelSectionType`).
 * [x] Metadata can be distributed among any number of paragraph nodes.
 * [ ] Wrong indentation for transaction examples in actions is taken care of _[ex](https://app.apiary.io/sandbox22/editor)
