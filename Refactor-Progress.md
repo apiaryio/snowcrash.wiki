@@ -39,892 +39,912 @@ Using the `perf` detect and fix any possible memory leaks.
 ### Regression Test
 In coordination with Protagonist – use pre and after refactor versions of protagonist to compare serialized outputs of parsing an input blueprint
 
-### Old Behavoirs
-These are not found in the new Snow Crash **after** the refactor.
+---
 
-* [x] **Double Content-Type**
+### Double Content-Type
+* [x] Resolved
 
-    Response payload with a Content-Type in signature when referencing a model with a Content-Type in its signature result in 2 Content-Type headers.
+Response payload with a Content-Type in signature when referencing a model with a Content-Type in its signature result in 2 Content-Type headers.
 
-    #### Given
+#### Given
 
-    ```
-    # A [/a]
-    + model (type)
-        
-            X
-
-    ## GET 
-    + response 200 (type)
-        
-        [A][]
-    ```
-
-    #### Actual (after-refactor)
-
-    ```yaml
-    OK.
-
-    _version: 2.0
-    metadata:
-    name:
-    description:
-    resourceGroups:
-    - name:
-      description:
-      resources:
-      - name: "A"
-        description:
-        uriTemplate: "/a"
-        model:
-          name: "A"
-          description:
-          headers:
-          - name: "Content-Type"
-            value: "type"
-          body: "X\n"
-          schema:
-        parameters:
-        actions:
-        - name:
-          description:
-          method: "GET"
-          parameters:
-          examples:
-          - name:
-            description:
-            requests:
-            responses:
-            - name: "200"
-              description:
-              headers:
-              - name: "Content-Type"
-                value: "type"
-              body: "X\n"
-              schema:
-    ```
-
-    #### Expected (pre-refactor)
-
-    ```yaml
-    OK.
-
-    _version: 2.0
-    metadata:
-    name:
-    description:
-    resourceGroups:
-    - name:
-      description:
-      resources:
-      - name: "A"
-        description:
-        uriTemplate: "/a"
-        model:
-          name: "A"
-          description:
-          headers:
-          - name: "Content-Type"
-            value: "type"
-          body: "X\n"
-          schema:
-        parameters:
-        actions:
-        - name:
-          description:
-          method: "GET"
-          parameters:
-          examples:
-          - name:
-            description:
-            requests:
-            responses:
-            - name: "200"
-              description:
-              headers:
-              - name: "Content-Type"
-                value: "type"
-              - name: "Content-Type"
-                value: "type"
-              body: "X\n"
-              schema:    
-    ```
-
-    #### Resolution
-    New behavior (actual) is OK and not considered a regression issue.
-
-* [x] **Unrecognized parameter**
-
-    Recognize parameter when there is no description on its signature and remaining description is not a new node.
-
-
-    #### Given: 
-
-    ```
-    # GET /{id}
-
-    + Parameters
-    + id (required, string)
-      This is a description
-    ```
-
-    #### Actual 
-
-    ```json
-    OK.
-    warning: (5)  ignoring unrecognized block :28:24;56:22
-    warning: (6)  No parameters defined in parameters section :13:65
-    warning: (6)  action is missing a response :0:13
-    warning: (1)  expected API name, e.g. '# <API Name>' :0:13
-
-    {
-    "_version": "2.0",
-    "metadata": [],
-    "name": "",
-    "description": "",
-    "resourceGroups": [
-      {
-        "name": "",
-        "description": "",
-        "resources": [
-          {
-            "name": "",
-            "description": "",
-            "uriTemplate": "/{id}",
-            "model": {},
-            "parameters": [],
-            "actions": [
-              {
-                "name": "",
-                "description": "",
-                "method": "GET",
-                "parameters": [],
-                "examples": []
-              }
-            ]
-          }
-        ]
-      }
-    ]
-    }
-    ```
-
-    #### Expected 
-
-    ```json
-    {
-      "_version": "2.0",
-      "metadata": [],
-      "name": "",
-      "description": "",
-      "resourceGroups": [
-          {
-              "name": "",
-              "description": "",
-              "resources": [
-                  {
-                      "name": "",
-                      "description": "",
-                      "uriTemplate": "/{id}",
-                      "model": {},
-                      "parameters": [],
-                      "actions": [
-                          {
-                              "name": "",
-                              "description": "",
-                              "method": "GET",
-                              "parameters": [
-                                  {
-                                      "name": "id",
-                                      "description": "\nThis is a description\n\n",
-                                      "type": "string",
-                                      "required": true,
-                                      "default": "",
-                                      "example": "",
-                                      "values": []
-                                  }
-                              ],
-                              "examples": []
-                          }
-                      ]
-                  }
-              ]
-          }
-      ]
-    }
-    ```
-
-* [x] **Unexpected nodes with keywords do not stop the parsing**
-
-    Also, having `model` in list item sentence makes it a `ModelSectionType` @alikh31 is working on it.
-
-
+```
+# A [/a]
++ model (type)
     
+        X
 
+## GET 
++ response 200 (type)
+    
+    [A][]
+```
 
-* [x] **Metadata spanning multiple paragraphs**
+#### Actual (after-refactor)
 
-    Metadata can be distributed among any number of paragraph nodes.
+```yaml
+OK.
 
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name: "A"
+    description:
+    uriTemplate: "/a"
+    model:
+      name: "A"
+      description:
+      headers:
+      - name: "Content-Type"
+        value: "type"
+      body: "X\n"
+      schema:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          - name: "Content-Type"
+            value: "type"
+          body: "X\n"
+          schema:
+```
 
-    #### Given:
+#### Expected (pre-refactor)
 
-    ```
-    meta1: 1
+```yaml
+OK.
 
-    meta2: 2
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name: "A"
+    description:
+    uriTemplate: "/a"
+    model:
+      name: "A"
+      description:
+      headers:
+      - name: "Content-Type"
+        value: "type"
+      body: "X\n"
+      schema:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          - name: "Content-Type"
+            value: "type"
+          - name: "Content-Type"
+            value: "type"
+          body: "X\n"
+          schema:    
+```
 
-    # API 
-    Lorem Ipsum
-    ```
+#### Resolution
+New behavior (actual) is OK and not considered a regression issue.
 
-    #### Actual:
+---
 
-    ```json
-    OK.
-    warning: (1)  expected API name, e.g. '# <API Name>' :0:10
+### Unrecognized parameter
+* [x] Resolved
 
-    {
-    "_version": "2.0",
-    "metadata": [
-      {
-        "name": "meta1",
-        "value": "1"
-      }
-    ],
+Recognize parameter when there is no description on its signature and remaining description is not a new node.
+
+#### Given: 
+
+```
+# GET /{id}
+
++ Parameters
++ id (required, string)
+  This is a description
+```
+
+#### Actual 
+
+```json
+OK.
+warning: (5)  ignoring unrecognized block :28:24;56:22
+warning: (6)  No parameters defined in parameters section :13:65
+warning: (6)  action is missing a response :0:13
+warning: (1)  expected API name, e.g. '# <API Name>' :0:13
+
+{
+"_version": "2.0",
+"metadata": [],
+"name": "",
+"description": "",
+"resourceGroups": [
+  {
     "name": "",
-    "description": "meta2: 2\n\n# API \n\nLorem Ipsum\n",
-    "resourceGroups": []
-    }
-    ```
-
-    #### Expected: 
-
-    ```json
-    {
-      "_version": "2.0",
-      "metadata": [
-          {
-              "name": "meta1",
-              "value": "1"
-          },
-          {
-              "name": "meta2",
-              "value": "2"
-          }
-      ],
-      "name": "",
-      "description": "# API \nLorem Ipsum\n",
-      "resourceGroups": []
-    }
-    ```
-
-* [ ] **Responses with excessive indentation**
-
-    Wrong indentation for transaction examples in actions is taken care of [example](https://app.apiary.io/sandbox22/editor)
-
-    #### Given
-
-    ```
-    # API
-    ## GET /a
-
-    + Request
-
-      + Headers
-
-              Accept: application/json
-
-      + Response 202 (application/json)
-
-              A
-
-      + Response 200 (application/json)
-
-          + Body
-
-                  B
-    ```
-
-    #### Actual
-
-    ```json
-    OK.
-    warning: (6)  action is missing a response for a request :6:11
-
-    {
-    "_version": "2.0",
-    "metadata": [],
-    "name": "API",
     "description": "",
-    "resourceGroups": [
+    "resources": [
       {
         "name": "",
         "description": "",
-        "resources": [
+        "uriTemplate": "/{id}",
+        "model": {},
+        "parameters": [],
+        "actions": [
           {
             "name": "",
             "description": "",
-            "uriTemplate": "/a",
-            "model": {},
+            "method": "GET",
             "parameters": [],
-            "actions": [
-              {
-                "name": "",
-                "description": "",
-                "method": "GET",
-                "parameters": [],
-                "examples": [
-                  {
-                    "name": "",
-                    "description": "",
-                    "requests": [
-                      {
-                        "name": "",
-                        "description": "",
-                        "headers": [
-                          {
-                            "name": "Accept",
-                            "value": "application/json"
-                          }
-                        ],
-                        "body": "",
-                        "schema": ""
-                      }
-                    ],
-                    "responses": []
-                  }
-                ]
-              }
-            ]
+            "examples": []
           }
         ]
       }
     ]
-    }
-    ```
+  }
+]
+}
+```
 
-    #### Expected
+#### Expected 
 
-    ```json
-    {
-      "_version": "2.0",
-      "metadata": [],
-      "name": "API",
-      "description": "",
-      "resourceGroups": [
-          {
-              "name": "",
-              "description": "",
-              "resources": [
-                  {
-                      "name": "",
-                      "description": "",
-                      "uriTemplate": "/a",
-                      "model": {},
-                      "parameters": [],
-                      "actions": [
-                          {
-                              "name": "",
-                              "description": "",
-                              "method": "GET",
-                              "parameters": [],
-                              "examples": [
-                                  {
-                                      "name": "",
-                                      "description": "",
-                                      "requests": [
-                                          {
-                                              "name": "",
-                                              "description": "",
-                                              "headers": [
-                                                  {
-                                                      "name": "Accept",
-                                                      "value": "application/json"
-                                                  }
-                                              ],
-                                              "body": "",
-                                              "schema": ""
-                                          }
-                                      ],
-                                      "responses": [
-                                          {
-                                              "name": "202",
-                                              "description": "",
-                                              "headers": [
-                                                  {
-                                                      "name": "Content-Type",
-                                                      "value": "application/json"
-                                                  }
-                                              ],
-                                              "body": "A\n",
-                                              "schema": ""
-                                          },
-                                          {
-                                              "name": "200",
-                                              "description": "",
-                                              "headers": [
-                                                  {
-                                                      "name": "Content-Type",
-                                                      "value": "application/json"
-                                                  }
-                                              ],
-                                              "body": "B\n",
-                                              "schema": ""
-                                          }
-                                      ]
-                                  }
-                              ]
-                          }
-                      ]
-                  }
-              ]
-          }
-      ]
-    }
-
-    #### Resolution
-
-    1. Leave the actual (new) behavior. 
-    2. Create a **new issue** for not warning about ingoring excessively nested responses.
-
-### New Behaviors
-These are not found in the old Snow Crash
-
-* [x] **Model reference indentation**
-
-    When a symbol is referenced in a Payload, parser warns them if it's not indented by 8 spaces. (**BUG**)
-
-    #### Given
-
-    ```
-    # Posts [/posts]
-    + Model (application/json)
-
-          {...}
-
-    ## List [GET]
-
-    + Response 200
-
-      [Posts][]
-    ```
-
-    #### Actual
-
-    ```json
-    OK.
-    warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
-    warning: (1)  expected API name, e.g. '# <API Name>' :0:17
-
-    {
-    "_version": "2.0",
-    "metadata": [],
-    "name": "",
-    "description": "",
-    "resourceGroups": [
+```json
+{
+  "_version": "2.0",
+  "metadata": [],
+  "name": "",
+  "description": "",
+  "resourceGroups": [
       {
-        "name": "",
-        "description": "",
-        "resources": [
-          {
-            "name": "Posts",
-            "description": "",
-            "uriTemplate": "/posts",
-            "model": {
-              "name": "Posts",
-              "description": "",
-              "headers": [
-                {
-                  "name": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{...}\n",
-              "schema": ""
-            },
-            "parameters": [],
-            "actions": [
+          "name": "",
+          "description": "",
+          "resources": [
               {
-                "name": "List",
-                "description": "",
-                "method": "GET",
-                "parameters": [],
-                "examples": [
-                  {
-                    "name": "",
-                    "description": "",
-                    "requests": [],
-                    "responses": [
+                  "name": "",
+                  "description": "",
+                  "uriTemplate": "/{id}",
+                  "model": {},
+                  "parameters": [],
+                  "actions": [
                       {
-                        "name": "200",
-                        "description": "",
-                        "headers": [
-                          {
-                            "name": "Content-Type",
-                            "value": "application/json"
-                          }
-                        ],
-                        "body": "{...}\n",
-                        "schema": ""
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    ]
-    }
-
-    ```
-
-    #### Expected
-
-    ```json
-    {
-      "_version": "2.0",
-      "metadata": [],
-      "name": "",
-      "description": "",
-      "resourceGroups": [
-          {
-              "name": "",
-              "description": "",
-              "resources": [
-                  {
-                      "name": "Posts",
-                      "description": "",
-                      "uriTemplate": "/posts",
-                      "model": {
-                          "name": "Posts",
+                          "name": "",
                           "description": "",
-                          "headers": [
+                          "method": "GET",
+                          "parameters": [
                               {
-                                  "name": "Content-Type",
-                                  "value": "application/json"
+                                  "name": "id",
+                                  "description": "\nThis is a description\n\n",
+                                  "type": "string",
+                                  "required": true,
+                                  "default": "",
+                                  "example": "",
+                                  "values": []
                               }
                           ],
-                          "body": "{...}\n",
-                          "schema": ""
-                      },
-                      "parameters": [],
-                      "actions": [
-                          {
-                              "name": "List",
-                              "description": "",
-                              "method": "GET",
-                              "parameters": [],
-                              "examples": [
-                                  {
-                                      "name": "",
-                                      "description": "",
-                                      "requests": [],
-                                      "responses": [
-                                          {
-                                              "name": "200",
-                                              "description": "",
-                                              "headers": [
-                                                  {
-                                                      "name": "Content-Type",
-                                                      "value": "application/json"
-                                                  }
-                                              ],
-                                              "body": "{...}\n",
-                                              "schema": ""
-                                          }
-                                      ]
-                                  }
-                              ]
-                          }
-                      ]
+                          "examples": []
+                      }
+                  ]
+              }
+          ]
+      }
+  ]
+}
+```
+
+---
+
+#### Unexpected nodes with keywords do not stop the parsing
+* [ ] Resolved
+
+Also, having `model` in list item sentence makes it a `ModelSectionType` @alikh31 is working on it.
+
+**TODO: Z**
+
+---
+
+#### Metadata spanning multiple paragraphs
+* [x] Resolved
+
+Metadata can be distributed among any number of paragraph nodes.
+
+#### Given
+
+```
+meta1: 1
+
+meta2: 2
+
+# API 
+Lorem Ipsum
+```
+
+#### Actual:
+
+```json
+OK.
+warning: (1)  expected API name, e.g. '# <API Name>' :0:10
+
+{
+"_version": "2.0",
+"metadata": [
+  {
+    "name": "meta1",
+    "value": "1"
+  }
+],
+"name": "",
+"description": "meta2: 2\n\n# API \n\nLorem Ipsum\n",
+"resourceGroups": []
+}
+```
+
+#### Expected: 
+
+```json
+{
+  "_version": "2.0",
+  "metadata": [
+      {
+          "name": "meta1",
+          "value": "1"
+      },
+      {
+          "name": "meta2",
+          "value": "2"
+      }
+  ],
+  "name": "",
+  "description": "# API \nLorem Ipsum\n",
+  "resourceGroups": []
+}
+```
+
+---
+
+### Responses with excessive indentation
+* [ ] Resolved
+
+Wrong indentation for transaction examples in actions is taken care of [example](https://app.apiary.io/sandbox22/editor)
+
+#### Given
+
+```
+# API
+## GET /a
+
++ Request
+
+  + Headers
+
+          Accept: application/json
+
+  + Response 202 (application/json)
+
+          A
+
+  + Response 200 (application/json)
+
+      + Body
+
+              B
+```
+
+#### Actual
+
+```json
+OK.
+warning: (6)  action is missing a response for a request :6:11
+
+{
+"_version": "2.0",
+"metadata": [],
+"name": "API",
+"description": "",
+"resourceGroups": [
+  {
+    "name": "",
+    "description": "",
+    "resources": [
+      {
+        "name": "",
+        "description": "",
+        "uriTemplate": "/a",
+        "model": {},
+        "parameters": [],
+        "actions": [
+          {
+            "name": "",
+            "description": "",
+            "method": "GET",
+            "parameters": [],
+            "examples": [
+              {
+                "name": "",
+                "description": "",
+                "requests": [
+                  {
+                    "name": "",
+                    "description": "",
+                    "headers": [
+                      {
+                        "name": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": "",
+                    "schema": ""
                   }
-              ]
+                ],
+                "responses": []
+              }
+            ]
           }
-      ]
-    }
-    ```
+        ]
+      }
+    ]
+  }
+]
+}
+```
 
-    #### Resolution:
+#### Expected
 
-    1. when indented by 8 spaces (code block) – reference is parsed as an asset
-    2. when indented by 4 spaces (pragraph) – explode the reference
+```json
+{
+  "_version": "2.0",
+  "metadata": [],
+  "name": "API",
+  "description": "",
+  "resourceGroups": [
+      {
+          "name": "",
+          "description": "",
+          "resources": [
+              {
+                  "name": "",
+                  "description": "",
+                  "uriTemplate": "/a",
+                  "model": {},
+                  "parameters": [],
+                  "actions": [
+                      {
+                          "name": "",
+                          "description": "",
+                          "method": "GET",
+                          "parameters": [],
+                          "examples": [
+                              {
+                                  "name": "",
+                                  "description": "",
+                                  "requests": [
+                                      {
+                                          "name": "",
+                                          "description": "",
+                                          "headers": [
+                                              {
+                                                  "name": "Accept",
+                                                  "value": "application/json"
+                                              }
+                                          ],
+                                          "body": "",
+                                          "schema": ""
+                                      }
+                                  ],
+                                  "responses": [
+                                      {
+                                          "name": "202",
+                                          "description": "",
+                                          "headers": [
+                                              {
+                                                  "name": "Content-Type",
+                                                  "value": "application/json"
+                                              }
+                                          ],
+                                          "body": "A\n",
+                                          "schema": ""
+                                      },
+                                      {
+                                          "name": "200",
+                                          "description": "",
+                                          "headers": [
+                                              {
+                                                  "name": "Content-Type",
+                                                  "value": "application/json"
+                                              }
+                                          ],
+                                          "body": "B\n",
+                                          "schema": ""
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          ]
+      }
+  ]
+}
 
-* [x] **New line parameter description**
+#### Resolution
 
-    Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
+1. Leave the actual (new) behavior. 
+2. Create a **new issue** for not warning about ingoring excessively nested responses.
 
-    #### Given
+---
 
-    ```
-    # API
+### Model reference indentation
+* [x] Resolved
 
-    ## GET /vehicles/{id}/command/sun_roof_control?state={state}
+When a symbol is referenced in a Payload, parser warns them if it's not indented by 8 spaces. (**BUG**)
 
-    + Parameters
-      + id (number) ... The ID number of the car
-      + state (string)
-          This description is not shown in AST
-          + Values
-              + `open`
-              + `close`
-              + `comfort`
-              + `vent`
+#### Given
 
-    + Response 200
-    ```
+```
+# Posts [/posts]
++ Model (application/json)
 
-    #### Actual
+      {...}
 
-    ```yaml
-    OK.
-    warning: (5)  ignoring unrecognized block :129:17;150:39;193:11;208:15;227:16;247:18;269:15
+## List [GET]
 
-    _version: 2.0
-    metadata:
-    name: "API"
++ Response 200
+
+  [Posts][]
+```
+
+#### Actual
+
+```json
+OK.
+warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
+warning: (1)  expected API name, e.g. '# <API Name>' :0:17
+
+{
+"_version": "2.0",
+"metadata": [],
+"name": "",
+"description": "",
+"resourceGroups": [
+  {
+    "name": "",
+    "description": "",
+    "resources": [
+      {
+        "name": "Posts",
+        "description": "",
+        "uriTemplate": "/posts",
+        "model": {
+          "name": "Posts",
+          "description": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{...}\n",
+          "schema": ""
+        },
+        "parameters": [],
+        "actions": [
+          {
+            "name": "List",
+            "description": "",
+            "method": "GET",
+            "parameters": [],
+            "examples": [
+              {
+                "name": "",
+                "description": "",
+                "requests": [],
+                "responses": [
+                  {
+                    "name": "200",
+                    "description": "",
+                    "headers": [
+                      {
+                        "name": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": "{...}\n",
+                    "schema": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+}
+
+```
+
+#### Expected
+
+```json
+{
+  "_version": "2.0",
+  "metadata": [],
+  "name": "",
+  "description": "",
+  "resourceGroups": [
+      {
+          "name": "",
+          "description": "",
+          "resources": [
+              {
+                  "name": "Posts",
+                  "description": "",
+                  "uriTemplate": "/posts",
+                  "model": {
+                      "name": "Posts",
+                      "description": "",
+                      "headers": [
+                          {
+                              "name": "Content-Type",
+                              "value": "application/json"
+                          }
+                      ],
+                      "body": "{...}\n",
+                      "schema": ""
+                  },
+                  "parameters": [],
+                  "actions": [
+                      {
+                          "name": "List",
+                          "description": "",
+                          "method": "GET",
+                          "parameters": [],
+                          "examples": [
+                              {
+                                  "name": "",
+                                  "description": "",
+                                  "requests": [],
+                                  "responses": [
+                                      {
+                                          "name": "200",
+                                          "description": "",
+                                          "headers": [
+                                              {
+                                                  "name": "Content-Type",
+                                                  "value": "application/json"
+                                              }
+                                          ],
+                                          "body": "{...}\n",
+                                          "schema": ""
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          ]
+      }
+  ]
+}
+```
+
+#### Resolution:
+
+1. when indented by 8 spaces (code block) – reference is parsed as an asset
+2. when indented by 4 spaces (pragraph) – explode the reference
+
+---
+
+### New line parameter description
+* [x] Resolved
+
+Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
+
+#### Given
+
+```
+# API
+
+## GET /vehicles/{id}/command/sun_roof_control?state={state}
+
++ Parameters
+  + id (number) ... The ID number of the car
+  + state (string)
+      This description is not shown in AST
+      + Values
+          + `open`
+          + `close`
+          + `comfort`
+          + `vent`
+
++ Response 200
+```
+
+#### Actual
+
+```yaml
+OK.
+warning: (5)  ignoring unrecognized block :129:17;150:39;193:11;208:15;227:16;247:18;269:15
+
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
     description:
-    resourceGroups:
+    uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+    model:
+    parameters:
+    actions:
     - name:
       description:
-      resources:
+      method: "GET"
+      parameters:
+      - name: "id"
+        description: "The ID number of the car"
+        type: "number"
+        required: true
+        default:
+        example:
+        values:
+      examples:
       - name:
         description:
-        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
-        model:
-        parameters:
-        actions:
-        - name:
+        requests:
+        responses:
+        - name: "200"
           description:
-          method: "GET"
-          parameters:
-          - name: "id"
-            description: "The ID number of the car"
-            type: "number"
-            required: true
-            default:
-            example:
-            values:
-          examples:
-          - name:
-            description:
-            requests:
-            responses:
-            - name: "200"
-              description:
-              headers:
-              body:
-              schema:
-    ```
+          headers:
+          body:
+          schema:
+```
 
-    #### Expected
+#### Expected
 
-    ```yaml
-    _version: 2.0
-    metadata:
-    name: "API"
+```yaml
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
     description:
-    resourceGroups:
+    uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+    model:
+    parameters:
+    actions:
     - name:
       description:
-      resources:
+      method: "GET"
+      parameters:
+      - name: "id"
+        description: "The ID number of the car"
+        type: "number"
+        required: true
+        default:
+        example:
+        values:
+      - name: "state"
+        description:
+        type: "string"
+        required: true
+        default:
+        example:
+        values:
+        - value: "open"
+        - value: "close"
+        - value: "comfort"
+        - value: "vent"
+      examples:
       - name:
         description:
-        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
-        model:
-        parameters:
-        actions:
-        - name:
+        requests:
+        responses:
+        - name: "200"
           description:
-          method: "GET"
-          parameters:
-          - name: "id"
-            description: "The ID number of the car"
-            type: "number"
-            required: true
-            default:
-            example:
-            values:
-          - name: "state"
-            description:
-            type: "string"
-            required: true
-            default:
-            example:
-            values:
-            - value: "open"
-            - value: "close"
-            - value: "comfort"
-            - value: "vent"
-          examples:
-          - name:
-            description:
-            requests:
-            responses:
-            - name: "200"
-              description:
-              headers:
-              body:
-              schema:
+          headers:
+          body:
+          schema:
 
-    OK.
-    ```
+OK.
+```
 
-    #### Resolution
-    The AST should match expected however the `state` should have its description set.
+#### Resolution
+The AST should match expected however the `state` should have its description set.
 
+---
 
-* [x] **URI Param example value with `...`
+### URI Param example value with** `...`
 
-    Allows parameter default value to have `...` [example](https://app.apiary.io/sandbox20/editor)_
+* [x] Resolved
 
-    #### Given
+Allows parameter default value to have `...` [example](https://app.apiary.io/sandbox20/editor)_
 
-    ```
-    FORMAT: 1A
-    HOST: http://www.google.com
+#### Given
 
-    # sandbox
+```
+FORMAT: 1A
+HOST: http://www.google.com
 
-    ## GET /vehicles/{id}/command/sun_roof_control?state={state}
+# sandbox
 
-    Controls the car's panoramic roof, if installed.
+## GET /vehicles/{id}/command/sun_roof_control?state={state}
 
-    + Parameters
+Controls the car's panoramic roof, if installed.
 
-      + state (required, string) ... State of the roof
-      + id (required, string, `wejude77...`) ... The ID number of the car
++ Parameters
 
-    + Response 200
-    ```
+  + state (required, string) ... State of the roof
+  + id (required, string, `wejude77...`) ... The ID number of the car
 
-    #### Actual
++ Response 200
+```
 
-    ```yaml
-    OK.
+#### Actual
 
-    _version: 2.0
-    metadata:
-    name: "API"
+```yaml
+OK.
+
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
     description:
-    resourceGroups:
+    uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+    model:
+    parameters:
+    actions:
     - name:
       description:
-      resources:
+      method: "GET"
+      parameters:
+      - name: "id"
+        description: "The ID number of the car"
+        type: "number"
+        required: true
+        default:
+        example: "ha..."
+        values:
+      examples:
       - name:
         description:
-        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
-        model:
-        parameters:
-        actions:
-        - name:
+        requests:
+        responses:
+        - name: "200"
           description:
-          method: "GET"
-          parameters:
-          - name: "id"
-            description: "The ID number of the car"
-            type: "number"
-            required: true
-            default:
-            example: "ha..."
-            values:
-          examples:
-          - name:
-            description:
-            requests:
-            responses:
-            - name: "200"
-              description:
-              headers:
-              body:
-              schema:
-    ```
+          headers:
+          body:
+          schema:
+```
 
-    #### Expected
+#### Expected
 
-    ```yaml
-    OK.
-    warning: (5)  ignoring unrecognized list, expected parameter discussion, e.g. '<parameter name> ... lorem ipsum' :86:52
-    warning: (3)  no parameters specified, expected a nested list of parameters, one parameter per list item :71:11
+```yaml
+OK.
+warning: (5)  ignoring unrecognized list, expected parameter discussion, e.g. '<parameter name> ... lorem ipsum' :86:52
+warning: (3)  no parameters specified, expected a nested list of parameters, one parameter per list item :71:11
 
-    _version: 2.0
-    metadata:
-    name: "API"
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
     description:
-    resourceGroups:
+    uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+    model:
+    parameters:
+    actions:
     - name:
       description:
-      resources:
+      method: "GET"
+      parameters:
+      examples:
       - name:
         description:
-        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
-        model:
-        parameters:
-        actions:
-        - name:
+        requests:
+        responses:
+        - name: "200"
           description:
-          method: "GET"
-          parameters:
-          examples:
-          - name:
-            description:
-            requests:
-            responses:
-            - name: "200"
-              description:
-              headers:
-              body:
-              schema:
-    ```
+          headers:
+          body:
+          schema:
+```
 
-    #### Resolution
-    The actual behavior is correct. The issue was brought by fixing #125 or #107
+#### Resolution
+The actual behavior is correct. The issue was brought by fixing #125 or #107
 
-* [ ] **Exception during parsing a blueprint with a missing symbol**
+---
 
-    #### Given
+### Exception during parsing a blueprint with a missing symbol
 
-    ```
-    # Posts [/posts]
-    + Model (application/json)
+* [ ] Resolved
 
-          {...}
+#### Given
 
-    ## List [GET]
+```
+# Posts [/posts]
++ Model (application/json)
 
-    + Response 200
+      {...}
 
-      [Post][]  
-    ```
+## List [GET]
 
-    #### Actual
++ Response 200
 
-    ```json
-    error: (1)  parser exception: 'map::at'
-    warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
+  [Post][]  
+```
 
-    _version: 2.0
-    metadata:
-    name: "API"
-    description:
-    resourceGroups:
-    ```
+#### Actual
 
-    #### Expected
+```yaml
+error: (1)  parser exception: 'map::at'
+warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
 
-    Note this is a parse result not Snow Crash output :(
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+```
 
-    ```json
-    error: (3)  undefined symbol 'Post' :102:10
+#### Expected
 
-    _version: 2.0
-    metadata:
-    name: "API"
-    description:
-    resourceGroups:
-    ```
+Note this is a parse result not Snow Crash output :(
 
-    #### Resolution
-    The expected behavior is correct.
+```yaml
+error: (3)  undefined symbol 'Post' :102:10
+
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+```
+
+#### Resolution
+The expected behavior is correct.
+
+---
