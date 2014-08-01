@@ -789,7 +789,7 @@ The AST should match expected however the `state` should have its description se
 
 ---
 
-### URI Param example value with** `...`
+### URI Param example value with `...`
 
 * [x] Resolved
 
@@ -933,8 +933,6 @@ resourceGroups:
 
 #### Expected
 
-Note this is a parse result not Snow Crash output :(
-
 ```yaml
 error: (3)  undefined symbol 'Post' :102:10
 
@@ -947,5 +945,92 @@ resourceGroups:
 
 #### Resolution
 The expected behavior is correct.
+
+---
+
+### API Name is required by default
+
+* [ ] Resolved
+
+#### Given
+
+```
+# GET /1
++ response 200
+```
+
+#### Actual
+
+```yaml
+OK.
+warning: (1)  expected API name, e.g. '# <API Name>' :0:9
+
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body:
+          schema:
+```
+
+#### Expected
+
+```yaml
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body:
+          schema:
+
+OK.
+```
+
+#### Resolution
+The API name is optional by default
 
 ---
