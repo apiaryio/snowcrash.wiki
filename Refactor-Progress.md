@@ -479,5 +479,164 @@ These are not found in new snowcrash.
 These are not found in old snowcrash
 
 * [x] When a symbol is referenced in a Payload, parser warns them if it's not indented by 8 spaces. (**BUG**)
+
+  #### Given
+
+  ```
+  # Posts [/posts]
+  + Model (application/json)
+
+          {...}
+
+  ## List [GET]
+
+  + Response 200
+
+      [Posts][]
+  ```
+
+  #### Actual
+  
+  ```json
+  OK.
+  warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
+  warning: (1)  expected API name, e.g. '# <API Name>' :0:17
+
+  {
+    "_version": "2.0",
+    "metadata": [],
+    "name": "",
+    "description": "",
+    "resourceGroups": [
+      {
+        "name": "",
+        "description": "",
+        "resources": [
+          {
+            "name": "Posts",
+            "description": "",
+            "uriTemplate": "/posts",
+            "model": {
+              "name": "Posts",
+              "description": "",
+              "headers": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{...}\n",
+              "schema": ""
+            },
+            "parameters": [],
+            "actions": [
+              {
+                "name": "List",
+                "description": "",
+                "method": "GET",
+                "parameters": [],
+                "examples": [
+                  {
+                    "name": "",
+                    "description": "",
+                    "requests": [],
+                    "responses": [
+                      {
+                        "name": "200",
+                        "description": "",
+                        "headers": [
+                          {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": "{...}\n",
+                        "schema": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+
+  ```
+
+  #### Expected
+
+  ```json
+  {
+      "_version": "2.0",
+      "metadata": [],
+      "name": "",
+      "description": "",
+      "resourceGroups": [
+          {
+              "name": "",
+              "description": "",
+              "resources": [
+                  {
+                      "name": "Posts",
+                      "description": "",
+                      "uriTemplate": "/posts",
+                      "model": {
+                          "name": "Posts",
+                          "description": "",
+                          "headers": [
+                              {
+                                  "name": "Content-Type",
+                                  "value": "application/json"
+                              }
+                          ],
+                          "body": "{...}\n",
+                          "schema": ""
+                      },
+                      "parameters": [],
+                      "actions": [
+                          {
+                              "name": "List",
+                              "description": "",
+                              "method": "GET",
+                              "parameters": [],
+                              "examples": [
+                                  {
+                                      "name": "",
+                                      "description": "",
+                                      "requests": [],
+                                      "responses": [
+                                          {
+                                              "name": "200",
+                                              "description": "",
+                                              "headers": [
+                                                  {
+                                                      "name": "Content-Type",
+                                                      "value": "application/json"
+                                                  }
+                                              ],
+                                              "body": "{...}\n",
+                                              "schema": ""
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+                      ]
+                  }
+              ]
+          }
+      ]
+  }
+  ```
+
+  #### Resolution:
+
+  - when indented by 8 (code block) spaces a reference is parsed as an asset
+  - when indented by 4 spaces (pragraph) explode the reference
+
+
 * [x] Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
 * [x] Allows parameter default value to have `...` _[ex](https://app.apiary.io/sandbox20/editor)_
