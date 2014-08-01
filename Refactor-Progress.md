@@ -39,13 +39,14 @@ Using the `perf` detect and fix any possible memory leaks.
 ### Regression Test
 In coordination with Protagonist – use pre and after refactor versions of protagonist to compare serialized outputs of parsing an input blueprint
 
-### Old behaviours
+### Old Behavoirs
+These are not found in the new Snow Crash **after** the refactor.
 
-These are not found in new snowcrash.
+* [x] **Double Content-Type**
 
-* [x] Response payload with a Content-Type in signature when referencing a model with a Content-Type in its signature result in 2 Content-Type headers.
+    Response payload with a Content-Type in signature when referencing a model with a Content-Type in its signature result in 2 Content-Type headers.
 
-    #### Given:
+    #### Given
 
     ```
     # A [/a]
@@ -59,7 +60,7 @@ These are not found in new snowcrash.
         [A][]
     ```
 
-    #### Actual (after-refactor):
+    #### Actual (after-refactor)
 
     ```yaml
     OK.
@@ -103,7 +104,7 @@ These are not found in new snowcrash.
               schema:
     ```
 
-    #### Expected (pre-refactor):
+    #### Expected (pre-refactor)
 
     ```yaml
     OK.
@@ -149,32 +150,34 @@ These are not found in new snowcrash.
               schema:    
     ```
 
-    #### Resolution:
+    #### Resolution
     New behavior (actual) is OK and not considered a regression issue.
 
-* [x] Recognize parameter when there is no description on its signature and remaining description is not a new node.
+* [x] **Unrecognized parameter**
+
+    Recognize parameter when there is no description on its signature and remaining description is not a new node.
 
 
-  #### Given: 
+    #### Given: 
 
-  ```
-  # GET /{id}
+    ```
+    # GET /{id}
 
-  + Parameters
+    + Parameters
     + id (required, string)
       This is a description
-  ```
+    ```
 
-  #### Actual: 
+    #### Actual 
 
-  ```json
-  OK.
-  warning: (5)  ignoring unrecognized block :28:24;56:22
-  warning: (6)  No parameters defined in parameters section :13:65
-  warning: (6)  action is missing a response :0:13
-  warning: (1)  expected API name, e.g. '# <API Name>' :0:13
+    ```json
+    OK.
+    warning: (5)  ignoring unrecognized block :28:24;56:22
+    warning: (6)  No parameters defined in parameters section :13:65
+    warning: (6)  action is missing a response :0:13
+    warning: (1)  expected API name, e.g. '# <API Name>' :0:13
 
-  {
+    {
     "_version": "2.0",
     "metadata": [],
     "name": "",
@@ -203,13 +206,13 @@ These are not found in new snowcrash.
         ]
       }
     ]
-  }
-  ```
+    }
+    ```
 
-  #### Expected: 
+    #### Expected 
 
-  ```json
-  {
+    ```json
+    {
       "_version": "2.0",
       "metadata": [],
       "name": "",
@@ -248,8 +251,8 @@ These are not found in new snowcrash.
               ]
           }
       ]
-  }
-  ```
+    }
+    ```
 
 * [x] Unexpected nodes with keywords do not stop the parsing. (Also, having `model` in list item sentence makes it a `ModelSectionType`).
 * [x] Metadata can be distributed among any number of paragraph nodes.
@@ -307,15 +310,17 @@ These are not found in new snowcrash.
   }
   ```
 
-* [ ] Wrong indentation for transaction examples in actions is taken care of _[ex](https://app.apiary.io/sandbox22/editor)
+* [ ] **Responses with excessive indentation**
 
-  #### Given:
+    Wrong indentation for transaction examples in actions is taken care of [example](https://app.apiary.io/sandbox22/editor)
 
-  ```
-  # API
-  ## GET /a
+    #### Given
 
-  + Request
+    ```
+    # API
+    ## GET /a
+
+    + Request
 
       + Headers
 
@@ -330,15 +335,15 @@ These are not found in new snowcrash.
           + Body
 
                   B
-  ```
+    ```
 
-  #### Actual:
+    #### Actual
 
-  ```json
-  OK.
-  warning: (6)  action is missing a response for a request :6:11
+    ```json
+    OK.
+    warning: (6)  action is missing a response for a request :6:11
 
-  {
+    {
     "_version": "2.0",
     "metadata": [],
     "name": "API",
@@ -387,13 +392,13 @@ These are not found in new snowcrash.
         ]
       }
     ]
-  }
-  ```
+    }
+    ```
 
-  Expected: 
+    #### Expected
 
-  ```json
-  {
+    ```json
+    {
       "_version": "2.0",
       "metadata": [],
       "name": "API",
@@ -467,42 +472,43 @@ These are not found in new snowcrash.
               ]
           }
       ]
-  }
-  ```
+    }
 
-  #### Resolution:
+    #### Resolution
 
-  Leave the actual behavior. Create a new issue for not warning about ingoring excessively nested responses.
+    1. Leave the actual (new) behavior. 
+    2. Create a **new issue** for not warning about ingoring excessively nested responses.
 
-### New behaviours
+### New Behaviors
+These are not found in the old Snow Crash
 
-These are not found in old snowcrash
+* [x] **Model reference indentation**
 
-* [x] When a symbol is referenced in a Payload, parser warns them if it's not indented by 8 spaces. (**BUG**)
+    When a symbol is referenced in a Payload, parser warns them if it's not indented by 8 spaces. (**BUG**)
 
-  #### Given
+    #### Given
 
-  ```
-  # Posts [/posts]
-  + Model (application/json)
+    ```
+    # Posts [/posts]
+    + Model (application/json)
 
           {...}
 
-  ## List [GET]
+    ## List [GET]
 
-  + Response 200
+    + Response 200
 
       [Posts][]
-  ```
+    ```
 
-  #### Actual
-  
-  ```json
-  OK.
-  warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
-  warning: (1)  expected API name, e.g. '# <API Name>' :0:17
+    #### Actual
 
-  {
+    ```json
+    OK.
+    warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
+    warning: (1)  expected API name, e.g. '# <API Name>' :0:17
+
+    {
     "_version": "2.0",
     "metadata": [],
     "name": "",
@@ -562,14 +568,14 @@ These are not found in old snowcrash
         ]
       }
     ]
-  }
+    }
 
-  ```
+    ```
 
-  #### Expected
+    #### Expected
 
-  ```json
-  {
+    ```json
+    {
       "_version": "2.0",
       "metadata": [],
       "name": "",
@@ -629,28 +635,26 @@ These are not found in old snowcrash
               ]
           }
       ]
-  }
-  ```
+    }
+    ```
 
-  #### Resolution:
+    #### Resolution:
 
-  - when indented by 8 (code block) spaces a reference is parsed as an asset
-  - when indented by 4 spaces (pragraph) explode the reference
+    1. when indented by 8 spaces (code block) – reference is parsed as an asset
+    2. when indented by 4 spaces (pragraph) – explode the reference
 
+* [x] **New line parameter description**
 
-* [x] Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
+    Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
 
-  #### Given
+    #### Given
 
-  ```
-  # sandbox
+    ```
+    # API
 
-  ## GET /vehicles/{id}/command/sun_roof_control?state={state}
+    ## GET /vehicles/{id}/command/sun_roof_control?state={state}
 
-  Controls the car's panoramic roof, if installed.
-
-  + Parameters
-
+    + Parameters
       + id (number) ... The ID number of the car
       + state (string)
           This description is not shown in AST
@@ -660,90 +664,258 @@ These are not found in old snowcrash
               + `comfort`
               + `vent`
 
-  + Response 200
-  ```
+    + Response 200
+    ```
 
-  TODO:
+    #### Actual
+
+    ```yaml
+    OK.
+    warning: (5)  ignoring unrecognized block :129:17;150:39;193:11;208:15;227:16;247:18;269:15
+
+    _version: 2.0
+    metadata:
+    name: "API"
+    description:
+    resourceGroups:
+    - name:
+      description:
+      resources:
+      - name:
+        description:
+        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+        model:
+        parameters:
+        actions:
+        - name:
+          description:
+          method: "GET"
+          parameters:
+          - name: "id"
+            description: "The ID number of the car"
+            type: "number"
+            required: true
+            default:
+            example:
+            values:
+          examples:
+          - name:
+            description:
+            requests:
+            responses:
+            - name: "200"
+              description:
+              headers:
+              body:
+              schema:
+    ```
+
+    #### Expected
+
+    ```yaml
+    _version: 2.0
+    metadata:
+    name: "API"
+    description:
+    resourceGroups:
+    - name:
+      description:
+      resources:
+      - name:
+        description:
+        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+        model:
+        parameters:
+        actions:
+        - name:
+          description:
+          method: "GET"
+          parameters:
+          - name: "id"
+            description: "The ID number of the car"
+            type: "number"
+            required: true
+            default:
+            example:
+            values:
+          - name: "state"
+            description:
+            type: "string"
+            required: true
+            default:
+            example:
+            values:
+            - value: "open"
+            - value: "close"
+            - value: "comfort"
+            - value: "vent"
+          examples:
+          - name:
+            description:
+            requests:
+            responses:
+            - name: "200"
+              description:
+              headers:
+              body:
+              schema:
+
+    OK.
+    ```
+
+    #### Resolution
+    The AST should match expected however the `state` should have its description set.
 
 
+* [x] **URI Param example value with `...`
 
-* [x] Allows parameter default value to have `...` _[ex](https://app.apiary.io/sandbox20/editor)_
+    Allows parameter default value to have `...` [example](https://app.apiary.io/sandbox20/editor)_
 
+    #### Given
 
-  #### Given
+    ```
+    FORMAT: 1A
+    HOST: http://www.google.com
 
-  ```
-  FORMAT: 1A
-  HOST: http://www.google.com
+    # sandbox
 
-  # sandbox
+    ## GET /vehicles/{id}/command/sun_roof_control?state={state}
 
-  ## GET /vehicles/{id}/command/sun_roof_control?state={state}
+    Controls the car's panoramic roof, if installed.
 
-  Controls the car's panoramic roof, if installed.
-
-  + Parameters
+    + Parameters
 
       + state (required, string) ... State of the roof
       + id (required, string, `wejude77...`) ... The ID number of the car
 
-  + Response 200
-  ```
+    + Response 200
+    ```
 
-  TODO:
+    #### Actual
 
-* [ ] Exception during parsing a blueprint with missing symbol
+    ```yaml
+    OK.
 
-  #### Given
+    _version: 2.0
+    metadata:
+    name: "API"
+    description:
+    resourceGroups:
+    - name:
+      description:
+      resources:
+      - name:
+        description:
+        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+        model:
+        parameters:
+        actions:
+        - name:
+          description:
+          method: "GET"
+          parameters:
+          - name: "id"
+            description: "The ID number of the car"
+            type: "number"
+            required: true
+            default:
+            example: "ha..."
+            values:
+          examples:
+          - name:
+            description:
+            requests:
+            responses:
+            - name: "200"
+              description:
+              headers:
+              body:
+              schema:
+    ```
 
-  ```
-  # Posts [/posts]
-  + Model (application/json)
+    #### Expected
+
+    ```yaml
+    OK.
+    warning: (5)  ignoring unrecognized list, expected parameter discussion, e.g. '<parameter name> ... lorem ipsum' :86:52
+    warning: (3)  no parameters specified, expected a nested list of parameters, one parameter per list item :71:11
+
+    _version: 2.0
+    metadata:
+    name: "API"
+    description:
+    resourceGroups:
+    - name:
+      description:
+      resources:
+      - name:
+        description:
+        uriTemplate: "/vehicles/{id}/command/sun_roof_control?state={state}"
+        model:
+        parameters:
+        actions:
+        - name:
+          description:
+          method: "GET"
+          parameters:
+          examples:
+          - name:
+            description:
+            requests:
+            responses:
+            - name: "200"
+              description:
+              headers:
+              body:
+              schema:
+    ```
+
+    #### Resolution
+    The actual behavior is correct. The issue was brought by fixing #125 or #107
+
+* [ ] **Exception during parsing a blueprint with a missing symbol**
+
+    #### Given
+
+    ```
+    # Posts [/posts]
+    + Model (application/json)
 
           {...}
 
-  ## List [GET]
+    ## List [GET]
 
-  + Response 200
+    + Response 200
 
       [Post][]  
-  ```
+    ```
 
-  #### Actual
+    #### Actual
 
-  ```json
-  error: (1)  parser exception: 'map::at'
-  warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
+    ```json
+    error: (1)  parser exception: 'map::at'
+    warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
 
-  {
-    "_version": "2.0",
-    "metadata": [],
-    "name": "",
-    "description": "",
-    "resourceGroups": []
-  }
+    _version: 2.0
+    metadata:
+    name: "API"
+    description:
+    resourceGroups:
+    ```
 
-  ```
+    #### Expected
 
-  #### Expected
+    Note this is a parse result not Snow Crash output :(
 
-  Note this is a parse result not Snow Crash output :(
+    ```json
+    error: (3)  undefined symbol 'Post' :102:10
 
-  ```json
-  {
-      "warnings": [],
-      "error": {
-          "code": 3,
-          "message": "undefined symbol 'Post'",
-          "location": [
-              {
-                  "index": 95,
-                  "length": 8
-              }
-          ]
-      },
-      "_version": "1.0"
-  }  
-  ```
+    _version: 2.0
+    metadata:
+    name: "API"
+    description:
+    resourceGroups:
+    ```
 
-  Expection is thrown
+    #### Resolution
+    The expected behavior is correct.
