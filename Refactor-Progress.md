@@ -1034,3 +1034,97 @@ OK.
 The API name is optional by default
 
 ---
+
+### No Headers Specficied
+* [ ] Resolved
+
+Missing warning when there are no headers specified in the headers section.
+
+#### Given
+
+```
+# API
+## GET /1
++ response 200
+    + headers
+    + body
+
+            A1
+```
+
+#### Actual
+
+```yaml
+OK.
+
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "A1\n"
+          schema:
+
+```
+
+#### Expected
+
+```yaml
+OK.
+warning: (3)  no headers specified :37:8
+
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "A1\n"
+          schema:
+```
+
+#### Resolution
+Add missing warning
+
+---
