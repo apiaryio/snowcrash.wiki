@@ -640,3 +640,59 @@ These are not found in old snowcrash
 
 * [x] Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
 * [x] Allows parameter default value to have `...` _[ex](https://app.apiary.io/sandbox20/editor)_
+* [ ] Exception during parsing a blueprint with missing symbol
+
+  #### Given
+
+  ```
+  # Posts [/posts]
+  + Model (application/json)
+
+          {...}
+
+  ## List [GET]
+
+  + Response 200
+
+      [Post][]  
+  ```
+
+  #### Actual
+
+  ```json
+  error: (1)  parser exception: 'map::at'
+  warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :0:0
+
+  {
+    "_version": "2.0",
+    "metadata": [],
+    "name": "",
+    "description": "",
+    "resourceGroups": []
+  }
+
+  ```
+
+  #### Expected
+
+  Note this is a parse result not Snow Crash output :(
+
+  ```json
+  {
+      "warnings": [],
+      "error": {
+          "code": 3,
+          "message": "undefined symbol 'Post'",
+          "location": [
+              {
+                  "index": 95,
+                  "length": 8
+              }
+          ]
+      },
+      "_version": "1.0"
+  }  
+  ```
+
+  Expection is thrown
+
