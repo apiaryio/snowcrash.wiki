@@ -639,6 +639,34 @@ These are not found in old snowcrash
 
 
 * [x] Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
+
+  #### Given
+
+  ```
+  # sandbox
+
+  ## GET /vehicles/{id}/command/sun_roof_control?state={state}
+
+  Controls the car's panoramic roof, if installed.
+
+  + Parameters
+
+      + id (number) ... The ID number of the car
+      + state (string)
+          This description is not shown in AST
+          + Values
+              + `open`
+              + `close`
+              + `comfort`
+              + `vent`
+
+  + Response 200
+  ```
+
+  TODO:
+    
+
+
 * [x] Allows parameter default value to have `...` _[ex](https://app.apiary.io/sandbox20/editor)_
 * [ ] Exception during parsing a blueprint with missing symbol
 
@@ -695,4 +723,3 @@ These are not found in old snowcrash
   ```
 
   Expection is thrown
-
