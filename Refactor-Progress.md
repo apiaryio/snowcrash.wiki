@@ -307,8 +307,172 @@ These are not found in new snowcrash.
   }
   ```
 
-
 * [ ] Wrong indentation for transaction examples in actions is taken care of _[ex](https://app.apiary.io/sandbox22/editor)
+
+  #### Given:
+
+  ```
+  # API
+  ## GET /a
+
+  + Request
+
+      + Headers
+
+              Accept: application/json
+
+      + Response 202 (application/json)
+
+              A
+
+      + Response 200 (application/json)
+
+          + Body
+
+                  B
+  ```
+
+  #### Actual:
+
+  ```json
+  OK.
+  warning: (6)  action is missing a response for a request :6:11
+
+  {
+    "_version": "2.0",
+    "metadata": [],
+    "name": "API",
+    "description": "",
+    "resourceGroups": [
+      {
+        "name": "",
+        "description": "",
+        "resources": [
+          {
+            "name": "",
+            "description": "",
+            "uriTemplate": "/a",
+            "model": {},
+            "parameters": [],
+            "actions": [
+              {
+                "name": "",
+                "description": "",
+                "method": "GET",
+                "parameters": [],
+                "examples": [
+                  {
+                    "name": "",
+                    "description": "",
+                    "requests": [
+                      {
+                        "name": "",
+                        "description": "",
+                        "headers": [
+                          {
+                            "name": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": "",
+                        "schema": ""
+                      }
+                    ],
+                    "responses": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+  ```
+
+  Expected: 
+
+  ```json
+  {
+      "_version": "2.0",
+      "metadata": [],
+      "name": "API",
+      "description": "",
+      "resourceGroups": [
+          {
+              "name": "",
+              "description": "",
+              "resources": [
+                  {
+                      "name": "",
+                      "description": "",
+                      "uriTemplate": "/a",
+                      "model": {},
+                      "parameters": [],
+                      "actions": [
+                          {
+                              "name": "",
+                              "description": "",
+                              "method": "GET",
+                              "parameters": [],
+                              "examples": [
+                                  {
+                                      "name": "",
+                                      "description": "",
+                                      "requests": [
+                                          {
+                                              "name": "",
+                                              "description": "",
+                                              "headers": [
+                                                  {
+                                                      "name": "Accept",
+                                                      "value": "application/json"
+                                                  }
+                                              ],
+                                              "body": "",
+                                              "schema": ""
+                                          }
+                                      ],
+                                      "responses": [
+                                          {
+                                              "name": "202",
+                                              "description": "",
+                                              "headers": [
+                                                  {
+                                                      "name": "Content-Type",
+                                                      "value": "application/json"
+                                                  }
+                                              ],
+                                              "body": "A\n",
+                                              "schema": ""
+                                          },
+                                          {
+                                              "name": "200",
+                                              "description": "",
+                                              "headers": [
+                                                  {
+                                                      "name": "Content-Type",
+                                                      "value": "application/json"
+                                                  }
+                                              ],
+                                              "body": "B\n",
+                                              "schema": ""
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+                      ]
+                  }
+              ]
+          }
+      ]
+  }
+  ```
+
+  #### Resolution:
+
+  Leave the actual behavior. Create a new issue for not warning about ingoring excessively nested responses.
 
 ### New behaviours
 
