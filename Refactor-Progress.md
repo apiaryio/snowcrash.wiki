@@ -1128,3 +1128,96 @@ resourceGroups:
 Add missing warning
 
 ---
+
+### Missing Source Map
+* [ ] Resolved
+
+A source map is missing for poorly nested asset
+
+#### Given
+
+```
+# API
+## GET /1
++ response 200
+    + Body
+
+        X
+```
+
+#### Actual
+
+```yaml
+OK.
+warning: (10)  message-body is expected to be a pre-formatted code block, every of its line indented by exactly 12 spaces or 3 tabs :0:0
+
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "X"
+          schema:
+```
+
+#### Expected
+
+```yaml
+OK.
+warning: (10)  message-body asset is expected to be a pre-formatted code block, every of its line indented by exactly 12 spaces or 3 tabs :51:1
+
+_version: 2.0
+metadata:
+name: "API"
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "X"
+          schema:
+```
+
+#### Resolution
+The source map should be `:51:1`
+
+---
