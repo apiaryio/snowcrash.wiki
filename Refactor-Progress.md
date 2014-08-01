@@ -44,6 +44,115 @@ In coordination with Protagonist – use pre and after refactor versions of prot
 These are not found in new snowcrash.
 
 * [x] Response payload with a Content-Type in signature when referencing a model with a Content-Type in its signature result in 2 Content-Type headers.
+
+    #### Given:
+
+    ```
+    # A [/a]
+    + model (type)
+        
+            X
+
+    ## GET 
+    + response 200 (type)
+        
+        [A][]
+    ```
+
+    #### Actual:
+
+    ```yaml
+    OK.
+
+    _version: 2.0
+    metadata:
+    name:
+    description:
+    resourceGroups:
+    - name:
+      description:
+      resources:
+      - name: "A"
+        description:
+        uriTemplate: "/a"
+        model:
+          name: "A"
+          description:
+          headers:
+          - name: "Content-Type"
+            value: "type"
+          body: "X\n"
+          schema:
+        parameters:
+        actions:
+        - name:
+          description:
+          method: "GET"
+          parameters:
+          examples:
+          - name:
+            description:
+            requests:
+            responses:
+            - name: "200"
+              description:
+              headers:
+              - name: "Content-Type"
+                value: "type"
+              body: "X\n"
+              schema:
+    ```
+
+    #### Expected:
+
+    ```yaml
+    OK.
+
+    _version: 2.0
+    metadata:
+    name:
+    description:
+    resourceGroups:
+    - name:
+      description:
+      resources:
+      - name: "A"
+        description:
+        uriTemplate: "/a"
+        model:
+          name: "A"
+          description:
+          headers:
+          - name: "Content-Type"
+            value: "type"
+          body: "X\n"
+          schema:
+        parameters:
+        actions:
+        - name:
+          description:
+          method: "GET"
+          parameters:
+          examples:
+          - name:
+            description:
+            requests:
+            responses:
+            - name: "200"
+              description:
+              headers:
+              - name: "Content-Type"
+                value: "type"
+              - name: "Content-Type"
+                value: "type"
+              body: "X\n"
+              schema:    
+    ```
+
+    #### Resolution:
+    New behavior (actual) is OK and not considered a regression issue.
+
+
 * [x] Recognize parameter when there is no description on its signature and remaining description is not a new node.
 * [x] Unexpected nodes with keywords do not stop the parsing. (Also, having `model` in list item sentence makes it a `ModelSectionType`).
 * [x] Metadata can be distributed among any number of paragraph nodes.
