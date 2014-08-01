@@ -253,6 +253,61 @@ These are not found in new snowcrash.
 
 * [x] Unexpected nodes with keywords do not stop the parsing. (Also, having `model` in list item sentence makes it a `ModelSectionType`).
 * [x] Metadata can be distributed among any number of paragraph nodes.
+
+
+  #### Given:
+
+  ```
+  meta1: 1
+
+  meta2: 2
+
+  # API 
+  Lorem Ipsum
+  ```
+
+  #### Actual:
+
+  ```json
+  OK.
+  warning: (1)  expected API name, e.g. '# <API Name>' :0:10
+
+  {
+    "_version": "2.0",
+    "metadata": [
+      {
+        "name": "meta1",
+        "value": "1"
+      }
+    ],
+    "name": "",
+    "description": "meta2: 2\n\n# API \n\nLorem Ipsum\n",
+    "resourceGroups": []
+  }
+  ```
+
+  #### Expected: 
+
+  ```json
+  {
+      "_version": "2.0",
+      "metadata": [
+          {
+              "name": "meta1",
+              "value": "1"
+          },
+          {
+              "name": "meta2",
+              "value": "2"
+          }
+      ],
+      "name": "",
+      "description": "# API \nLorem Ipsum\n",
+      "resourceGroups": []
+  }
+  ```
+
+
 * [ ] Wrong indentation for transaction examples in actions is taken care of _[ex](https://app.apiary.io/sandbox22/editor)
 
 ### New behaviours
