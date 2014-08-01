@@ -664,10 +664,34 @@ These are not found in old snowcrash
   ```
 
   TODO:
-    
+
 
 
 * [x] Allows parameter default value to have `...` _[ex](https://app.apiary.io/sandbox20/editor)_
+
+
+  #### Given
+
+  ```
+  FORMAT: 1A
+  HOST: http://www.google.com
+
+  # sandbox
+
+  ## GET /vehicles/{id}/command/sun_roof_control?state={state}
+
+  Controls the car's panoramic roof, if installed.
+
+  + Parameters
+
+      + state (required, string) ... State of the roof
+      + id (required, string, `wejude77...`) ... The ID number of the car
+
+  + Response 200
+  ```
+
+  TODO:
+
 * [ ] Exception during parsing a blueprint with missing symbol
 
   #### Given
