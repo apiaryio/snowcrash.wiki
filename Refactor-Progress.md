@@ -254,28 +254,37 @@ These are not found in the new Snow Crash **after** the refactor.
     }
     ```
 
-* [x] Unexpected nodes with keywords do not stop the parsing. (Also, having `model` in list item sentence makes it a `ModelSectionType`).
-* [x] Metadata can be distributed among any number of paragraph nodes.
+* [x] **Unexpected nodes with keywords do not stop the parsing**
+
+    Also, having `model` in list item sentence makes it a `ModelSectionType` @alikh31 is working on it.
 
 
-  #### Given:
+    
 
-  ```
-  meta1: 1
 
-  meta2: 2
+* [x] **Metadata spanning multiple paragraphs**
 
-  # API 
-  Lorem Ipsum
-  ```
+    Metadata can be distributed among any number of paragraph nodes.
 
-  #### Actual:
 
-  ```json
-  OK.
-  warning: (1)  expected API name, e.g. '# <API Name>' :0:10
+    #### Given:
 
-  {
+    ```
+    meta1: 1
+
+    meta2: 2
+
+    # API 
+    Lorem Ipsum
+    ```
+
+    #### Actual:
+
+    ```json
+    OK.
+    warning: (1)  expected API name, e.g. '# <API Name>' :0:10
+
+    {
     "_version": "2.0",
     "metadata": [
       {
@@ -286,13 +295,13 @@ These are not found in the new Snow Crash **after** the refactor.
     "name": "",
     "description": "meta2: 2\n\n# API \n\nLorem Ipsum\n",
     "resourceGroups": []
-  }
-  ```
+    }
+    ```
 
-  #### Expected: 
+    #### Expected: 
 
-  ```json
-  {
+    ```json
+    {
       "_version": "2.0",
       "metadata": [
           {
@@ -307,8 +316,8 @@ These are not found in the new Snow Crash **after** the refactor.
       "name": "",
       "description": "# API \nLorem Ipsum\n",
       "resourceGroups": []
-  }
-  ```
+    }
+    ```
 
 * [ ] **Responses with excessive indentation**
 
