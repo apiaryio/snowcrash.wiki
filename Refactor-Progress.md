@@ -59,7 +59,7 @@ These are not found in new snowcrash.
         [A][]
     ```
 
-    #### Actual:
+    #### Actual (after-refactor):
 
     ```yaml
     OK.
@@ -103,7 +103,7 @@ These are not found in new snowcrash.
               schema:
     ```
 
-    #### Expected:
+    #### Expected (pre-refactor):
 
     ```yaml
     OK.
