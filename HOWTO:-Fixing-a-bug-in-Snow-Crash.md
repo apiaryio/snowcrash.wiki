@@ -26,5 +26,5 @@ In the case a change to a PR code is needed:
 
 ## Coding Standards
 
-1. **Follow [Snow Crash Coding Standards](https://github.com/apiaryio/snowcrash/wiki/Snow-Crash-Coding-Standards)**
+1. **Follow [Snow Crash Coding Standards](https://github.com/apiaryio/snowcrash/wiki/Coding-Standards)**
 2. The tests blueprint snippets should be valid blueprints, unless you are performing an invalid blueprint test
