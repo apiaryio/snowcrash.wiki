@@ -263,6 +263,65 @@ warning: (1)  expected API name, e.g. '# <API Name>' :0:13
 
 Also, having `model` in list item sentence makes it a `ModelSectionType` @alikh31 is working on it.
 
+
+#### Given
+
+```
+FORMAT: 1A
+
+# S
+
+Hello
+
++ Response
+
+# GET /
+```
+
+#### Actual
+
+```yaml
+OK.
+
+_version: 2.0
+metadata:
+- name: "FORMAT"
+  value: "1A"
+name: "S"
+description: "Hello\n\n"
+resourceGroups:
+```
+
+#### Expected
+
+```yaml
+_version: 2.0
+metadata:
+- name: "FORMAT"
+  value: "1A"
+name: "S"
+description: "Hello\n\n+ Response\n\n"
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+
+OK.
+warning: (6)  no response defined for 'GET /' :36:7
+```
+
+#### Resolution
 **TODO: Z**
 
 ---
