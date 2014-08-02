@@ -322,7 +322,11 @@ warning: (6)  no response defined for 'GET /' :36:7
 ```
 
 #### Resolution
-**TODO: Z**
+Neither actual or expected behavior is correct.
+
+To get to the expect behavior clearly the steps are described here: https://github.com/apiaryio/snowcrash/pull/155#issuecomment-50970869
+
+However the parser should warn when a keyword defined section is swallowed in description (this would be a new behavior). For this a change to `isDescriptionNode` is needed – see [here](https://github.com/apiaryio/snowcrash/pull/155#issuecomment-50970975)
 
 ---
 
