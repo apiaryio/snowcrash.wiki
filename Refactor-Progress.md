@@ -964,7 +964,7 @@ The actual behavior is correct. The issue was brought by fixing #125 or #107
 
 ### Exception during parsing a blueprint with a missing symbol
 
-* [ ] Resolved
+* [x] Resolved
 
 #### Given
 
@@ -1013,7 +1013,7 @@ The expected behavior is correct.
 
 ### API Name is required by default
 
-* [ ] Resolved
+* [x] Resolved
 
 #### Given
 
@@ -1099,7 +1099,7 @@ The API name is optional by default
 ---
 
 ### No Headers Specficied
-* [ ] Resolved
+* [x] Resolved
 
 Missing warning when there are no headers specified in the headers section.
 
@@ -1193,7 +1193,7 @@ Add missing warning
 ---
 
 ### Missing Source Map
-* [ ] Resolved
+* [x] Resolved
 
 A source map is missing for poorly nested asset
 
