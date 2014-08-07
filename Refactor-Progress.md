@@ -170,7 +170,7 @@ Recognize parameter when there is no description on its signature and remaining 
   This is a description
 ```
 
-#### Actual 
+#### Actual (after-refactor)
 
 ```json
 OK.
@@ -211,7 +211,7 @@ warning: (1)  expected API name, e.g. '# <API Name>' :0:13
 }
 ```
 
-#### Expected 
+#### Expected (pre-refactor)
 
 ```json
 {
@@ -256,13 +256,15 @@ warning: (1)  expected API name, e.g. '# <API Name>' :0:13
 }
 ```
 
+#### Resolution
+This is a regression which needs to be fixed.
+
 ---
 
 #### Unexpected nodes with keywords do not stop the parsing
-* [ ] Resolved
+* [x] Resolved
 
-Also, having `model` in list item sentence makes it a `ModelSectionType` @alikh31 is working on it.
-
+> Also, having `model` in list item sentence makes it a `ModelSectionType` @alikh31 is working on it.
 
 #### Given
 
@@ -278,7 +280,7 @@ Hello
 # GET /
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```yaml
 OK.
@@ -292,7 +294,7 @@ description: "Hello\n\n"
 resourceGroups:
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```yaml
 _version: 2.0
@@ -346,7 +348,7 @@ meta2: 2
 Lorem Ipsum
 ```
 
-#### Actual:
+#### Actual (after-refactor)
 
 ```json
 OK.
@@ -366,7 +368,7 @@ warning: (1)  expected API name, e.g. '# <API Name>' :0:10
 }
 ```
 
-#### Expected: 
+#### Expected (pre-refactor)
 
 ```json
 {
@@ -387,12 +389,79 @@ warning: (1)  expected API name, e.g. '# <API Name>' :0:10
 }
 ```
 
+#### Resolution
+This is a regression which needs to be fixed.
+
+---
+
+#### API name with multiple metadata
+* [x] Resolved
+
+Not recognizing api name when metadata spans multiple paragraphs
+
+#### Given
+
+```
+meta1: 1
+
+meta2: 2
+
+# API 
+Lorem Ipsum
+```
+
+#### Actual:
+
+```json
+OK.
+{
+  "_version": "2.0",
+  "metadata": [
+    {
+      "name": "meta1",
+      "value": "1"
+    },
+    {
+      "name": "meta2",
+      "value": "2"
+    }
+  ],
+  "name": "API",
+  "description": "Lorem Ipsum\n",
+  "resourceGroups": []
+}
+```
+
+#### Expected (pre-refactor)
+
+```json
+{
+  "_version": "2.0",
+  "metadata": [
+      {
+          "name": "meta1",
+          "value": "1"
+      },
+      {
+          "name": "meta2",
+          "value": "2"
+      }
+  ],
+  "name": "",
+  "description": "# API \nLorem Ipsum\n",
+  "resourceGroups": []
+}
+```
+
+#### Resolution
+New behaviour (actual) is OK and not considered a regression issue.
+
 ---
 
 ### Responses with excessive indentation
 * [ ] Resolved
 
-Wrong indentation for transaction examples in actions is taken care of [example](https://app.apiary.io/sandbox22/editor)
+Wrong indentation for transaction examples in actions.
 
 #### Given
 
@@ -417,7 +486,7 @@ Wrong indentation for transaction examples in actions is taken care of [example]
               B
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```json
 OK.
@@ -475,7 +544,7 @@ warning: (6)  action is missing a response for a request :6:11
 }
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```json
 {
@@ -565,7 +634,7 @@ warning: (6)  action is missing a response for a request :6:11
 ### Model reference indentation
 * [x] Resolved
 
-When a symbol is referenced in a Payload, parser warns them if it's not indented by 8 spaces. (**BUG**)
+When a symbol is referenced in a Payload, parser warns them if it's not indented by 8 spaces.
 
 #### Given
 
@@ -582,7 +651,7 @@ When a symbol is referenced in a Payload, parser warns them if it's not indented
   [Posts][]
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```json
 OK.
@@ -653,7 +722,7 @@ warning: (1)  expected API name, e.g. '# <API Name>' :0:17
 
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```json
 {
@@ -729,7 +798,7 @@ warning: (1)  expected API name, e.g. '# <API Name>' :0:17
 ### New line parameter description
 * [x] Resolved
 
-Add parameter description when no description on its signature and remaining description is not a new node _[ex](https://app.apiary.io/sandbox17/editor)_
+Add parameter description when no description on its signature and remaining description is not a new node.
 
 #### Given
 
@@ -751,7 +820,7 @@ Add parameter description when no description on its signature and remaining des
 + Response 200
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```yaml
 OK.
@@ -794,7 +863,7 @@ resourceGroups:
           schema:
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```yaml
 _version: 2.0
@@ -856,7 +925,7 @@ The AST should match expected however the `state` should have its description se
 
 * [x] Resolved
 
-Allows parameter default value to have `...` [example](https://app.apiary.io/sandbox20/editor)_
+Allows parameter default value to have `...`.
 
 #### Given
 
@@ -878,7 +947,7 @@ Controls the car's panoramic roof, if installed.
 + Response 200
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```yaml
 OK.
@@ -906,7 +975,7 @@ resourceGroups:
         type: "number"
         required: true
         default:
-        example: "ha..."
+        example: "wejude77..."
         values:
       examples:
       - name:
@@ -920,7 +989,7 @@ resourceGroups:
           schema:
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```yaml
 OK.
@@ -981,7 +1050,7 @@ The actual behavior is correct. The issue was brought by fixing #125 or #107
   [Post][]  
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```yaml
 error: (1)  parser exception: 'map::at'
@@ -994,7 +1063,7 @@ description:
 resourceGroups:
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```yaml
 error: (3)  undefined symbol 'Post' :102:10
@@ -1007,7 +1076,7 @@ resourceGroups:
 ```
 
 #### Resolution
-The expected behavior is correct.
+The expected behavior is correct which makes this a regression.
 
 ---
 
@@ -1022,7 +1091,7 @@ The expected behavior is correct.
 + response 200
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```yaml
 OK.
@@ -1058,7 +1127,7 @@ resourceGroups:
           schema:
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```yaml
 _version: 2.0
@@ -1115,7 +1184,7 @@ Missing warning when there are no headers specified in the headers section.
             A1
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```yaml
 OK.
@@ -1151,7 +1220,7 @@ resourceGroups:
 
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```yaml
 OK.
@@ -1208,7 +1277,7 @@ A source map is missing for poorly nested asset
         X
 ```
 
-#### Actual
+#### Actual (after-refactor)
 
 ```yaml
 OK.
@@ -1244,7 +1313,7 @@ resourceGroups:
           schema:
 ```
 
-#### Expected
+#### Expected (pre-refactor)
 
 ```yaml
 OK.
