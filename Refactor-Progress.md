@@ -1261,6 +1261,185 @@ Add missing warning
 
 ---
 
+### Non-recognized parameter without newline after Parameters
+* [x] Resolved
+
+Doesn't recognize the main Parameters section.
+
+#### Given
+
+```
+# GET /1
+
++ Parameters
+    -_id (string, `1`) ... Desks
+
++ Response 200
+```
+
+#### Actual (after-refactor)
+
+```yaml
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description: "+ Parameters\n    -_id (string, `1`) ... Desks\n\n"
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body:
+          schema:
+```
+
+#### Expected (pre-refactor)
+
+```yaml
+OK.
+warning: (5)  ignoring additional content after 'parameters' keyword, expected a nested list of parameters, one parameter per list item :12:11;27:29
+warning: (3)  no parameters specified, expected a nested list of parameters, one parameter per list item :12:11;27:29
+
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body:
+          schema:
+```
+
+#### Resolution
+Expected is correct, so this is a regession.
+
+---
+
+### Body with content on signature
+* [x] Resolved
+
+Doesn't get recognized as BodySection.
+
+#### Given
+
+```
+# GET /
++ Response 200
+    + Body
+            {}
+```
+
+#### Actual (after-refactor)
+
+```yaml
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "+ Body\n        {}\n"
+          schema:
+```
+
+#### Expected (pre-refactor)
+
+```yaml
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "    {}\n"
+          schema:
+
+OK.
+warning: (10)  message-body asset is expected to be a pre-formatted code block, separate it by a newline and indent every of its line by 12 spaces or 3 tabs :29:5;42:7
+```
+
+#### Resolution
+This is a regression.
+
+---
+
 ### Missing Source Map
 * [x] Resolved
 
