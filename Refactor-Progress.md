@@ -261,7 +261,7 @@ This is a regression which needs to be fixed.
 
 ---
 
-#### Unexpected nodes with keywords do not stop the parsing
+### Unexpected nodes with keywords do not stop the parsing
 * [x] Resolved
 
 > Also, having `model` in list item sentence makes it a `ModelSectionType` @alikh31 is working on it.
@@ -332,7 +332,7 @@ However the parser should warn when a keyword defined section is swallowed in de
 
 ---
 
-#### Metadata spanning multiple paragraphs
+### Metadata spanning multiple paragraphs
 * [x] Resolved
 
 Metadata can be distributed among any number of paragraph nodes.
@@ -394,7 +394,7 @@ This is a regression which needs to be fixed.
 
 ---
 
-#### API name with multiple metadata
+### API name with multiple metadata
 * [x] Resolved
 
 Not recognizing api name when metadata spans multiple paragraphs
