@@ -39,6 +39,8 @@ Using the `perf` detect and fix any possible memory leaks.
 ### Regression Test
 In coordination with Protagonist – use pre and after refactor versions of protagonist to compare serialized outputs of parsing an input blueprint
 
+There is the Snow Crash regression repository intended for testing real world blueprints for regressions – see https://github.com/apiaryio/snowcrash-regressions
+
 ---
 
 ### Double Content-Type
@@ -1530,5 +1532,133 @@ resourceGroups:
 
 #### Resolution
 The source map should be `:51:1`
+
+---
+
+### Parser Exception
+* [ ] Resolved
+
+A parser throws an exception when parsing a blueprint with leading newlines
+
+#### Given
+
+```
+
+# PUT /branch
+```
+
+(mind the first new line)
+
+#### Actual (after-refactor)
+
+```yaml
+error: (1)  parser exception: 'no working node children'
+
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+```
+
+#### Expected (pre-refactor)
+
+```yaml
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/branch"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "PUT"
+      parameters:
+      examples:
+
+OK.
+warning: (6)  no response defined for 'PUT /branch' :1:13
+```
+
+#### Resolution
+Expected is correct
+
+---
+
+### Invalid Source Map
+* [ ] Resolved
+
+Possibly related to [Missing Source Map](https://github.com/apiaryio/snowcrash/wiki/Refactor-Progress#missing-source-map)
+
+#### Given
+
+`# PUT /branch`
+
+(mind no trailing new line after `/branch`)
+
+#### Actual (after-refactor)
+
+```yaml
+OK.
+warning: (6)  action is missing a response :0:0
+
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/branch"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "PUT"
+      parameters:
+      examples:
+```
+
+#### Expected (pre-refactor)
+
+```yaml
+OK.
+warning: (6)  no response defined for 'PUT /branch' :0:13
+
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/branch"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "PUT"
+      parameters:
+      examples:
+```
+
+#### Resolution
+Expected is correct (`:0:13`)
 
 ---
