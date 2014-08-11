@@ -461,7 +461,7 @@ New behaviour (actual) is OK and not considered a regression issue.
 ---
 
 ### Responses with excessive indentation
-* [ ] Resolved
+* [x] Resolved
 
 Wrong indentation for transaction examples in actions.
 
@@ -1035,7 +1035,7 @@ The actual behavior is correct. The issue was brought by fixing #125 or #107
 
 ### Exception during parsing a blueprint with a missing symbol
 
-* [ ] Resolved
+* [x] Resolved
 
 #### Given
 
@@ -1600,7 +1600,9 @@ Possibly related to [Missing Source Map](https://github.com/apiaryio/snowcrash/w
 
 #### Given
 
-`# PUT /branch`
+```
+# PUT /branch
+```
 
 (mind no trailing new line after `/branch`)
 
