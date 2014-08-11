@@ -1035,7 +1035,7 @@ The actual behavior is correct. The issue was brought by fixing #125 or #107
 
 ### Exception during parsing a blueprint with a missing symbol
 
-* [x] Resolved
+* [ ] Resolved
 
 #### Given
 
