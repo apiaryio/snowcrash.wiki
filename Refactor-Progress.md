@@ -1443,7 +1443,7 @@ This is a regression.
 ---
 
 ### Missing Source Map
-* [x] Resolved
+* [ ] Resolved
 
 A source map is missing for poorly nested asset
 
@@ -1662,5 +1662,100 @@ resourceGroups:
 
 #### Resolution
 Expected is correct (`:0:13`)
+
+---
+
+### Invalid Source Map
+* [ ] Resolved
+
+Possibly related to [Missing Source Map](https://github.com/apiaryio/snowcrash/wiki/Refactor-Progress#missing-source-map)
+
+#### Given
+
+```
+# GET /1
++ Response 200
+{
+
+    hello
+}
+```
+
+#### Actual (after-refactor)
+
+```yaml
+OK.
+warning: (10)  response is expected to be a pre-formatted code block, separate it by a newline and indent every of its line by 4 spaces or 1 tabs :11:16
+warning: (10)  response is expected to be a pre-formatted code block, every of its line indented by exactly 4 spaces or 1 tabs :27:8
+
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "{\n    hell"
+          schema:
+```
+
+#### Expected (pre-refactor)
+
+```yaml
+OK.
+warning: (10)  message-body asset is expected to be a pre-formatted code block, separate it by a newline and indent every of its line by 8 spaces or 2 tabs :11:16
+warning: (10)  message-body asset is expected to be a pre-formatted code block, every of its line indented by exactly 8 spaces or 2 tabs :31:7
+
+_version: 2.0
+metadata:
+name:
+description:
+resourceGroups:
+- name:
+  description:
+  resources:
+  - name:
+    description:
+    uriTemplate: "/1"
+    model:
+    parameters:
+    actions:
+    - name:
+      description:
+      method: "GET"
+      parameters:
+      examples:
+      - name:
+        description:
+        requests:
+        responses:
+        - name: "200"
+          description:
+          headers:
+          body: "{hello\n}"
+          schema:
+```
+
+#### Resolution
+The body should be `{\nhello\n}` the source map should be corrected.
 
 ---
