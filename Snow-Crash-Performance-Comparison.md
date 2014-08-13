@@ -1,7 +1,7 @@
 # Snow Crash Performance Comparison
 Comparing Snow Crash performance before and after its architecture refactoring. Every fixture is parsed 1000 times. Total time, mean time and standard deviation are recorded.
 
-> **NOTE:* This Wiki page is part of #114 
+> **NOTE:** This Wiki page is part of #114 
 
 ## Fixture 1 
 - 175 lines, 5120 characters
