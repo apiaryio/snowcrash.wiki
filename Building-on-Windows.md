@@ -1,5 +1,7 @@
-## Build Snow Crash
+## Supported MVSC Version
+Snow Crash officially supports **Microsoft Visual C++ 2012** or higher.
 
+## Build Snow Crash
 1. [Install Visual Studio Express for Windows Desktop](http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop)
 2. [Install Python 2.7](http://www.anthonydebarros.com/2011/10/15/setting-up-python-in-windows-7/)
 3. [Install Git](http://windows.github.com)
