@@ -1759,3 +1759,5 @@ resourceGroups:
 The body should be `{\nhello\n}` the source map should be corrected.
 
 ---
+
+Note future regression issues are listed under the [Refactor Regression Issues](https://github.com/apiaryio/snowcrash/milestones/Refactor%20Regression%20Issues) milestone
