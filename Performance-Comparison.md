@@ -79,8 +79,10 @@ Comparing Snow Crash performance before and after implementation of lazy referen
 
 ### After change
 
+    total: 11.466s mean: 0.011466 +/- 0.00688481s
 
 ### Conclusion 
+
 
 
 ## Fixture 2
@@ -93,9 +95,11 @@ Comparing Snow Crash performance before and after implementation of lazy referen
 
 ### After change
 
+    total: 31.6681s mean: 0.0316681 +/- 0.00266118s
 
 ### Conclusion 
 
+Snow Crash is **1.79x faster** after the refactor.
 
 ## Fixture 3
 - 10364 lines, 356647 characters
@@ -106,10 +110,12 @@ Comparing Snow Crash performance before and after implementation of lazy referen
     total: 952.491s mean: 0.952491 +/- 0.00440549s
 
 ### After change
-    
+
+    total: 863.571s mean: 0.863571 +/- 0.0129541s
 
 ### Conclusion 
 
+Snow Crash is **1.10x faster** after the refactor.
 
 ## Fixture 4
 - 8390 lines, 145569 characters
@@ -121,6 +127,7 @@ Comparing Snow Crash performance before and after implementation of lazy referen
 
 ### After change
     
+    total: 1976.28s mean: 1.97628 +/- 0.0270102s
 
 ### Conclusion 
 
@@ -131,10 +138,10 @@ Comparing Snow Crash performance before and after implementation of lazy referen
 
 |               | line count    | character count   | Before change (s)  | After change (s)     | **speed change**    |
 |:---------:    |:----------:   |:---------------:  |:----------------: |:-----------------:    |:--------------:   |
-| fixture 1     |     175       |       4946        |      11.4514      |                       |                   |
-| fixture 2     |    2456       |      58772        |      56.7685      |                       |                   |
-| fixture 3     |    10364      |      356647       |      952.49       |                       |                   |
-| fixture 4     |    8390       |      145569       |      1976.06      |                       |                   |
+| fixture 1     |     175       |       4946        |      11.4514      |      11.466       |       1.0      |
+| fixture 2     |    2456       |      58772        |      56.7685      |      31.6681           |      1.79        |
+| fixture 3     |    10364      |      356647       |      952.49       |      863.571           |        1.1     |
+| fixture 4     |    8390       |      145569       |      1976.06      |      1976.28          |     1.0        |
 
 
 > **NOTE:** Parse times are per 1000 parsings of the fixtures
