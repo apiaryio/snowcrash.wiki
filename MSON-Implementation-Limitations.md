@@ -1,4 +1,4 @@
-## Headers in description of Named Types
+### Headers in description of Named Types
 
 Given the following valid [MSON][] according to the [MSON spec][]
 
@@ -23,7 +23,7 @@ Snow crash is unable to parse it as a single named type and results in parsing i
 
 ---
 
-## When Sample type section defined first in a non-type specified member
+### When Sample type section defined first in a non-type specified member
 
 Given the following valid [MSON][] according to the [MSON spec][]
 
