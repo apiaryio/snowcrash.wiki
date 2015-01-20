@@ -15,11 +15,13 @@ This is also description for user
 Snow crash is unable to parse it as a single named type and results in parsing it as two different named types, one named `User` and the other `Sub header`.
 
 #### Solutions
-* Clarify the [MSON spec][] at [here][https://github.com/apiaryio/mson/blob/master/MSON%20Specification.md#41-block-description] to disallow Markdown headers in *Block Description Type Section*.
+* Clarify the [MSON spec][] at [here](https://github.com/apiaryio/mson/blob/master/MSON%20Specification.md#41-block-description) to disallow Markdown headers in *Block Description Type Section*.
 * Make the header markdown nodes in the markdown AST nested under each other based on the headers level. (Conceptually wrong).
 
 #### Decision
 *PENDING*
+
+---
 
 ## When Sample type section defined first in a non-type specified member
 
