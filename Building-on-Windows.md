@@ -1,5 +1,5 @@
 ## Supported MVSC Version
-Snow Crash officially supports **Microsoft Visual C++ 2012** or higher.
+Snow Crash officially supports **Microsoft Visual C++ 2013** or higher.
 
 ## Build Snow Crash
 1. [Install Visual Studio Express for Windows Desktop](http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop)
